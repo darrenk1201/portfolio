@@ -570,7 +570,7 @@ let hold=0;
 if(SOLO){
  const o=byFdi(SOLO);cur=o;buildDetail(o);clearCo();arch.visible=false;det.visible=true;
  det.position.y=-(o.top+o.bot)/2;ctr.autoRotate=false;ctr.target.set(0,0,0);ctr.minDistance=8;ctr.maxDistance=120;
- const H=o.top-o.bot,asp=stage.clientWidth/Math.max(1,stage.clientHeight);cam.position.set(0,H*.06,H*2.05*(asp<.5?.5/asp:1));
+ const H=o.top-o.bot,asp=stage.clientWidth/Math.max(1,stage.clientHeight);cam.position.set(0,H*.05,H*2.35*(asp<.5?.5/asp:1));
  R.domElement.addEventListener('pointerdown',()=>{hold=performance.now()+2500;});
 }
 /* ---------- loop ---------- */
