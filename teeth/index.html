@@ -177,12 +177,13 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 /* one-slide tooth intro */
 .one{padding:72px 96px 124px}
 .one-wrap{display:flex;gap:36px;flex:1;min-height:0}
-.one-text{width:800px;flex:none;display:flex;flex-direction:column;justify-content:center}
+.one-text{width:740px;flex:none;display:flex;flex-direction:column;justify-content:center}
 .one .like{margin:4px 0 24px}
 .one-3d{flex:1;position:relative;display:flex;flex-direction:column;min-width:0}
-.one-3d .mbox{flex:1}
-.pos{position:absolute;top:0;right:0;width:230px;background:rgba(251,251,248,.92);border:3px solid #D9E2E8;border-radius:28px;padding:14px 14px 8px;text-align:center;animation:pop .5s .5s ease-out both}
-.pos p{font-size:26px;color:var(--navy);margin:0 0 6px}
+.halves{flex:1;display:flex;gap:20px;min-height:0;align-items:stretch}
+.halves .mbox{flex:1}
+.pos{flex:1;align-self:center;background:#FBFBF8;border:3px solid #D9E2E8;border-radius:32px;padding:20px 22px 12px;text-align:center;animation:pop .5s .5s ease-out both}
+.pos p{font-size:32px;color:var(--navy);margin:0 0 8px}
 .pos svg{width:100%;height:auto;display:block}
 .one-3d .inside{font-size:28px;align-self:center;margin-top:6px;text-align:center}
 /* 3D model slide */
@@ -354,7 +355,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <p class="task"><b>摸摸看：</b>用舌頭碰碰門牙，是不是平平的、像小鏟子？</p>
 </div>
 <div class="one-3d">
-<div class="mbox"><div class="mload">3D 牙齒載入中…</div><iframe title="門牙 3D 旋轉展示" data-src="../tooth-3d/?embed&amp;solo=inc"></iframe></div>
+<div class="halves"><div class="mbox"><div class="mload">3D 牙齒載入中…</div><iframe title="門牙 3D 旋轉展示" data-src="../tooth-3d/?embed&amp;solo=inc"></iframe></div>
 <div class="pos"><p>在嘴巴的這裡</p><svg viewBox="0 0 640 760" width="640" height="760" aria-label="藍色標示的是 8 顆門牙，在最前面" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect class="hot" x="-18" y="-12" width="36" height="24" rx="9" fill="#3D7FE0" stroke="#1F3A5F" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
 <rect class="hot" x="-16" y="-12" width="32" height="24" rx="9" fill="#3D7FE0" stroke="#1F3A5F" stroke-width="3" transform="translate(249.8 75.3) rotate(163.3)"/>
 <rect x="-17" y="-17" width="34" height="34" rx="17" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(207.3 92.5) rotate(152.5)"/>
@@ -385,7 +386,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <rect x="-18" y="-17" width="36" height="34" rx="11" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(506.5 607.9) rotate(-50.4)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(533.8 566.7) rotate(-62.5)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(550.7 524.8) rotate(-73.7)"/>
-<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div>
+<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div></div>
 <p class="inside">轉到背面，看看牙齒裡面：<br><span><i style="background:#FBF8F1"></i>白色盔甲</span><span><i style="background:#ECC77E"></i>黃色身體</span><span><i style="background:#D6495C"></i>紅色小房間</span></p>
 </div>
 </div>
