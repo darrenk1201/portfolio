@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D 全口齒模</title>
+<meta name="claude:search" content="An interactive 3D full-mouth dental anatomy model in a medical illustration style: natural U-shaped upper and lower arches with scalloped wet gums, ivory enamel and textbook leader-line callouts. Rotate it with a finger, open the jaw, see the alveolar bone and roots through the gums, then tap any tooth to pull it out, cut it open and explode its enamel, dentin, pulp, cementum and nerve layers.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical and precise, a medical textbook plate
+   IDEA: the 3D anatomy illustration in a dental atlas, with callout leader lines
+   PICTURE: the live full arch in wet, lit tissue; one tooth taken apart on tap
+   COLOUR and TYPE: ivory enamel, coral gum, bone cream on a soft studio grey; Noto Sans TC
+   LAYOUT: modest title, model first, context controls under it, layer notes below */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f1,#0d1416);--panel:light-dark(#ffffff,#142124);--ink:light-dark(#122427,#e6efee);--mute:light-dark(#5a6f72,#8fa9ac);--line:light-dark(#d6dfde,#25373a);--acc:light-dark(#0f7c80,#4cc3c6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:22px 0 12px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.stage{position:relative;height:min(66vh,660px);min-height:420px;border-radius:20px;overflow:hidden;background:radial-gradient(110% 85% at 50% 35%,light-dark(#ffffff,#1e2d31),light-dark(#d9e0e0,#0a1012));border:1px solid var(--line);touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.ov line{stroke:light-dark(#1d3236,#d7e6e5);stroke-width:.9}
+.ov circle{fill:light-dark(#1d3236,#d7e6e5)}
+.co{position:absolute;left:0;top:0;pointer-events:none;font-size:13px;font-weight:500;line-height:1.25;white-space:nowrap;color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 6px var(--bg);transition:opacity .15s}
+.co small{display:block;font-weight:400;font-size:11.5px;color:var(--mute)}
+.hint{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:12.5px;color:var(--mute);pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:14px}
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.15);max-width:520px;margin:0 auto}
+.sheet div{flex:1}
+.sheet b{display:block;font-size:17px}
+.sheet span{font-size:13px;color:var(--mute)}
+.back{position:absolute;top:10px;left:10px}
+.tag{position:absolute;top:10px;right:12px;left:150px;max-width:300px;margin-left:auto;text-align:right;pointer-events:none}
+.tag b{display:block;font-size:16px}
+.tag span{font-size:12.5px;color:var(--mute)}
+</style>
+<div class="wrap">
+<header>
+<h1 id="ttl">3D 全口齒模</h1>
+<p id="sub">手指拖曳旋轉、雙指縮放。點任何一顆牙，就能把它拆下來看內部構造。</p>
+</header>
+<div class="stage" id="stage">
+<div class="load" id="load">載入 3D 模型中…</div>
+<svg class="ov" id="ov"></svg>
+<div class="hint" id="hint">單指拖曳旋轉 · 雙指縮放 · 點牙齒選取</div>
+<div class="sheet" id="sheet" hidden><div><b id="shN"></b><span id="shD"></span></div><button class="btn pri" id="pull">拆下來分析</button></div>
+<button class="btn back" id="back" hidden>← 回到全口</button>
+<div class="tag" id="tag" hidden><b id="tgN"></b><span id="tgD"></span></div>
+</div>
+</div>
+
+<style>
+.ctl{display:grid;gap:12px;padding:16px 0 4px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#062022);font-weight:500}
+.btn[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+.chip[aria-pressed=false]{opacity:.45}
+.sl{display:grid;grid-template-columns:4.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+.sl label{font-weight:500;font-size:15px}
+.sl output{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
+.small{font-size:13px;color:var(--mute);margin:0}
+.info{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.info h3{margin:0 0 4px;font-size:18px}
+.info p{margin:0;color:var(--mute);font-size:15px}
+.info dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:10px 0 0;font-size:15px}
+.info dt{color:var(--mute)}.info dd{margin:0}
+</style>
+<div class="wrap ctl" id="archCtl">
+<div class="sl"><label for="open">張口</label><input id="open" type="range" min="0" max="100" value="22"><output id="openO"></output></div>
+<div class="row">
+<button class="btn" id="xray" aria-pressed="false">透視齒槽骨</button>
+<button class="btn" id="upB" aria-pressed="true">上顎</button>
+<button class="btn" id="loB" aria-pressed="true">下顎</button>
+<button class="btn" id="coB" aria-pressed="true">標註</button>
+<button class="btn" id="spinA" aria-pressed="false">自動旋轉</button>
+</div>
+<div class="row">
+<button class="btn" data-av="front">正面</button>
+<button class="btn" data-av="three">斜側</button>
+<button class="btn" data-av="side">側面</button>
+<button class="btn" data-av="top">俯視下顎</button>
+</div>
+<p class="small">示意模型：恆牙 32 顆（含智齒），尺寸參考成人平均值，造型為教學用簡化版。</p>
+</div>
+
+<div class="wrap ctl" id="detCtl" hidden>
+<div class="sl"><label for="cut">剖面</label><input id="cut" type="range" min="0" max="100" value="0"><output id="cutO"></output></div>
+<div class="sl"><label for="exp">拆解</label><input id="exp" type="range" min="0" max="100" value="0"><output id="expO"></output></div>
+<div class="row" id="layers"></div>
+<div class="row">
+<button class="btn" data-dv="front">頰側</button>
+<button class="btn" data-dv="side">鄰接面</button>
+<button class="btn" data-dv="top">咬合面</button>
+<button class="btn" id="spinD" aria-pressed="true">自動旋轉</button>
+<button class="btn" id="coD" aria-pressed="true">標註</button>
+</div>
+<div class="info" id="info"></div>
+</div>
+
+<style>
+.kid{padding-top:8px;padding-bottom:48px}
+.kid h2{font-size:clamp(22px,5vw,28px);margin:30px 0 4px;line-height:1.2}
+.kid .lead{margin:0 0 14px;color:var(--mute);font-size:16px}
+.tn{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.tc{border-radius:22px;padding:14px 16px;display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;background:var(--tbg)}
+.tc svg{width:76px;height:84px;display:block}
+.tc h3{margin:0;font-size:22px;line-height:1.2;color:light-dark(#1f2a2c,#f1f5f4)}
+.tc .pro{font-size:13px;color:light-dark(#5a6668,#b7c4c5);font-weight:400;margin-left:6px}
+.tc p{margin:4px 0 6px;font-size:16px;line-height:1.5;color:light-dark(#2d3a3c,#dfe8e7)}
+.tc b.cnt{display:inline-block;font-size:13px;font-weight:500;padding:2px 10px;border-radius:999px;background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.25));color:light-dark(#2d3a3c,#eef4f3)}
+.t1{--tbg:light-dark(#e6f1fb,#1b2c3a)}.t2{--tbg:light-dark(#fde9e4,#3a2321)}.t3{--tbg:light-dark(#eaf6e6,#1f3320)}.t4{--tbg:light-dark(#fff3d6,#3a3120)}.t5{--tbg:light-dark(#f0eafb,#2b2440)}
+.lay{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px;align-items:start}
+.lay>svg{width:100%;height:auto;background:light-dark(#fff,#142124);border-radius:22px;border:1px solid var(--line)}
+.ll{display:grid;gap:10px}
+.lc{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.lc i{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px;color:#2a1f12;border:2px solid rgba(0,0,0,.12)}
+.lc h3{margin:0;font-size:19px;line-height:1.3}
+.lc h3 span{font-size:14px;font-weight:400;color:var(--mute);margin-left:6px}
+.lc p{margin:2px 0 0;font-size:16px;line-height:1.5}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tip{background:light-dark(#e3f4f3,#163033);border-radius:20px;padding:14px 10px;text-align:center}
+.tip svg{width:54px;height:54px}
+.tip b{display:block;font-size:16px;margin-top:4px}
+.tip span{font-size:14px;color:var(--mute)}
+@media(max-width:640px){.lay{grid-template-columns:minmax(0,1fr)}.lay>svg{max-width:320px;margin:0 auto}.tips{grid-template-columns:minmax(0,1fr)}.tip{display:grid;grid-template-columns:54px minmax(0,1fr);text-align:left;gap:12px;align-items:center}.tip b{margin:0}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<g id="face"><circle cx="40" cy="46" r="4.2" fill="#3a2b22"/><circle cx="60" cy="46" r="4.2" fill="#3a2b22"/><circle cx="41.4" cy="44.6" r="1.4" fill="#fff"/><circle cx="61.4" cy="44.6" r="1.4" fill="#fff"/><path d="M44 55 Q50 61 56 55" fill="none" stroke="#3a2b22" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="33" cy="55" rx="5" ry="3" fill="#f6a4a4" opacity=".7"/><ellipse cx="67" cy="55" rx="5" ry="3" fill="#f6a4a4" opacity=".7"/></g>
+</defs>
+</svg>
+<div class="wrap kid">
+<h2>認識牙齒寶寶</h2>
+<p class="lead">嘴巴裡的牙齒有不同的名字，每一種都有自己的工作喔！</p>
+<div class="tn">
+<div class="tc t1"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M36 70 L44 104 Q50 109 56 104 L64 70Z" fill="#f1e2bf" stroke="#d7c39a" stroke-width="2.5"/><rect x="22" y="10" width="56" height="64" rx="16" fill="#fff" stroke="#d7c9ad" stroke-width="2.5"/><use href="#face"/></svg>
+<div><h3>門牙<span class="pro">正中門齒、側門齒</span></h3><p>像<b>剪刀</b>，把食物咬斷。</p><b class="cnt">上下一共 8 顆</b></div></div>
+<div class="tc t2"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M38 70 L46 106 Q50 110 54 106 L62 70Z" fill="#f1e2bf" stroke="#d7c39a" stroke-width="2.5"/><path d="M22 72 Q20 36 50 6 Q80 36 78 72 Q50 80 22 72Z" fill="#fff" stroke="#d7c9ad" stroke-width="2.5"/><use href="#face" transform="translate(0,6)"/></svg>
+<div><h3>虎牙<span class="pro">犬齒</span></h3><p>尖尖的，像<b>叉子</b>，把肉撕開。</p><b class="cnt">上下一共 4 顆</b></div></div>
+<div class="tc t3"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M36 70 L44 104 Q50 109 56 104 L64 70Z" fill="#f1e2bf" stroke="#d7c39a" stroke-width="2.5"/><path d="M18 72 Q14 30 30 18 Q40 10 50 24 Q60 10 70 18 Q86 30 82 72 Q50 80 18 72Z" fill="#fff" stroke="#d7c9ad" stroke-width="2.5"/><use href="#face" transform="translate(0,4)"/></svg>
+<div><h3>小大牙<span class="pro">小臼齒</span></h3><p>在虎牙後面，幫忙<b>撕</b>又<b>磨</b>。</p><b class="cnt">上下一共 8 顆</b></div></div>
+<div class="tc t4"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M22 66 L28 104 Q33 109 38 104 L44 70Z M56 70 L62 104 Q67 109 72 104 L78 66Z" fill="#f1e2bf" stroke="#d7c39a" stroke-width="2.5"/><path d="M8 70 Q4 26 20 16 Q29 9 37 20 Q44 10 50 20 Q56 10 63 20 Q71 9 80 16 Q96 26 92 70 Q50 80 8 70Z" fill="#fff" stroke="#d7c9ad" stroke-width="2.5"/><use href="#face" transform="translate(0,4)"/></svg>
+<div><h3>大牙<span class="pro">大臼齒</span></h3><p>最大顆，像<b>石磨</b>把食物磨碎。上面的小溝最容易卡菜渣，要刷乾淨！</p><b class="cnt">上下一共 8 顆</b></div></div>
+<div class="tc t5"><svg viewBox="0 0 100 110" aria-hidden="true"><path d="M8 70 Q4 26 20 16 Q29 9 37 20 Q44 10 50 20 Q56 10 63 20 Q71 9 80 16 Q96 26 92 70Z" fill="#fff" stroke="#d7c9ad" stroke-width="2.5"/><path d="M36 47 Q40 43 44 47 M56 47 Q60 43 64 47" fill="none" stroke="#3a2b22" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="33" cy="55" rx="5" ry="3" fill="#f6a4a4" opacity=".7"/><ellipse cx="67" cy="55" rx="5" ry="3" fill="#f6a4a4" opacity=".7"/><path d="M0 70 Q25 60 50 68 Q75 60 100 70 L100 110 L0 110Z" fill="#e58a82"/><text x="74" y="22" font-size="13" font-weight="700" fill="#8a7bb5">Z z</text></svg>
+<div><h3>智齒<span class="pro">第三大臼齒</span></h3><p>最晚起床的牙，長大以後才冒出來，有的人一直都不會長。</p><b class="cnt">最多 4 顆</b></div></div>
+</div>
+
+<h2>牙齒裡面有什麼？</h2>
+<p class="lead">把牙齒切開來看，裡面有好幾層，就像一顆洋蔥！</p>
+<div class="lay">
+<svg viewBox="0 0 240 330" role="img" aria-label="牙齒切開的剖面圖，標示 1 到 5 層">
+<rect x="0" y="150" width="240" height="180" fill="#f0e4c8"/>
+<g fill="#dccaa0"><circle cx="20" cy="200" r="3"/><circle cx="34" cy="250" r="2.5"/><circle cx="18" cy="300" r="3.5"/><circle cx="215" cy="215" r="3"/><circle cx="222" cy="275" r="2.5"/><circle cx="205" cy="310" r="3"/><circle cx="40" cy="175" r="2"/><circle cx="200" cy="180" r="2"/></g>
+<path d="M62 146 Q66 230 82 292 Q92 304 102 290 Q110 232 120 178 Q130 232 138 290 Q148 304 158 292 Q174 230 178 146Z" fill="#e6d2a2" stroke="#c9b17c" stroke-width="2"/>
+<path d="M50 152 Q36 82 58 42 Q78 18 100 36 Q120 16 140 36 Q162 18 182 42 Q204 82 190 152Z" fill="#fbf8f1" stroke="#d9ccae" stroke-width="2"/>
+<path d="M66 152 Q58 92 74 62 Q88 46 100 58 Q120 42 140 58 Q152 46 166 62 Q182 92 174 152Z M74 148 Q78 228 90 280 Q96 288 102 278 Q108 226 120 182 Q132 226 138 278 Q144 288 150 280 Q162 228 166 148Z" fill="#ecc77e"/>
+<path d="M92 136 Q86 102 98 82 Q108 98 120 98 Q132 98 142 82 Q154 102 148 136 Q140 150 120 150 Q100 150 92 136Z M97 140 Q101 212 96 282 L101 283 Q107 212 105 146Z M143 140 Q139 212 144 282 L139 283 Q133 212 135 146Z" fill="#d6495c"/>
+<path d="M98 330 Q98 305 99 282 M142 330 Q142 305 141 282" stroke="#f2c230" stroke-width="3" fill="none"/>
+<path d="M93 330 Q94 305 96 284 M137 330 Q138 305 139 284" stroke="#d8283c" stroke-width="2" fill="none"/>
+<path d="M103 330 Q102 305 101 284 M147 330 Q146 305 144 284" stroke="#3b62c9" stroke-width="2" fill="none"/>
+<path d="M0 138 Q30 128 50 150 Q56 164 64 178 L0 178Z M240 138 Q210 128 190 150 Q184 164 176 178 L240 178Z" fill="#e58a82"/>
+<g font-size="15" font-weight="700" text-anchor="middle" fill="#2a1f12">
+<line x1="186" y1="62" x2="212" y2="40" stroke="#2a1f12" stroke-width="1.2"/><circle cx="218" cy="34" r="12" fill="#fbf8f1" stroke="#2a1f12" stroke-width="1.5"/><text x="218" y="39">1</text>
+<line x1="160" y1="100" x2="212" y2="96" stroke="#2a1f12" stroke-width="1.2"/><circle cx="222" cy="96" r="12" fill="#ecc77e" stroke="#2a1f12" stroke-width="1.5"/><text x="222" y="101">2</text>
+<line x1="120" y1="122" x2="40" y2="96" stroke="#2a1f12" stroke-width="1.2"/><circle cx="28" cy="92" r="12" fill="#d6495c" stroke="#2a1f12" stroke-width="1.5"/><text x="28" y="97" fill="#fff">3</text>
+<line x1="72" y1="230" x2="40" y2="232" stroke="#2a1f12" stroke-width="1.2"/><circle cx="28" cy="232" r="12" fill="#e6d2a2" stroke="#2a1f12" stroke-width="1.5"/><text x="28" y="237">4</text>
+<line x1="142" y1="316" x2="200" y2="300" stroke="#2a1f12" stroke-width="1.2"/><circle cx="212" cy="296" r="12" fill="#f2c230" stroke="#2a1f12" stroke-width="1.5"/><text x="212" y="301">5</text>
+</g>
+</svg>
+<div class="ll">
+<div class="lc"><i style="background:#fbf8f1">1</i><div><h3>琺瑯質<span>牙齒的盔甲</span></h3><p>全身最硬的地方，保護牙齒。壞掉就長不回來，所以要好好刷牙！</p></div></div>
+<div class="lc"><i style="background:#ecc77e">2</i><div><h3>象牙質<span>牙齒的身體</span></h3><p>黃黃的，比盔甲軟。盔甲破洞時，吃冰的會覺得酸酸的。</p></div></div>
+<div class="lc"><i style="background:#d6495c;color:#fff">3</i><div><h3>牙髓<span>牙齒的小房間</span></h3><p>牙神經住在這裡。蛀牙蛀到這裡，就會很痛很痛。</p></div></div>
+<div class="lc"><i style="background:#e6d2a2">4</i><div><h3>牙骨質<span>牙根的外衣</span></h3><p>包住牙根，讓牙齒牢牢抓住牙床，不會搖來搖去。</p></div></div>
+<div class="lc"><i style="background:#f2c230">5</i><div><h3>神經和血管<span>牙齒的電線和水管</span></h3><p>電線讓牙齒感覺冷、熱、痛；水管把營養送給牙齒。</p></div></div>
+</div>
+</div>
+
+<h2>保護牙齒三件事</h2>
+<div class="tips">
+<div class="tip"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="8" y="30" width="44" height="9" rx="4.5" fill="#4cc3c6" transform="rotate(-30 30 34)"/><g transform="rotate(-30 30 34)"><rect x="34" y="20" width="16" height="10" rx="3" fill="#fff" stroke="#9fd8d8" stroke-width="2"/><path d="M37 20 V14 M41 20 V13 M45 20 V14" stroke="#9fd8d8" stroke-width="2.5" stroke-linecap="round"/></g></svg><div><b>早晚刷牙</b><span>每次刷 2 分鐘</span></div></div>
+<div class="tip"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M18 14 H42 L38 52 H22Z" fill="#ffd8a8" stroke="#e0a35c" stroke-width="2"/><path d="M20 26 H40" stroke="#e0a35c" stroke-width="2"/><circle cx="44" cy="44" r="11" fill="#fff" stroke="#e0566a" stroke-width="3"/><path d="M37 37 L51 51" stroke="#e0566a" stroke-width="3"/></svg><div><b>少吃甜的</b><span>糖果、含糖飲料</span></div></div>
+<div class="tip"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="10" y="14" width="40" height="36" rx="6" fill="#fff" stroke="#7aa7e0" stroke-width="2.5"/><path d="M10 24 H50" stroke="#7aa7e0" stroke-width="2.5"/><path d="M20 10 V18 M40 10 V18" stroke="#7aa7e0" stroke-width="3" stroke-linecap="round"/><path d="M23 36 L28 41 L38 30" fill="none" stroke="#3aa76d" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>看牙醫</b><span>每半年檢查一次</span></div></div>
+</div>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const LY=[
+ {k:'enamel',n:'琺瑯質',kd:'牙齒的盔甲',c:'#f4eedf',d:'牙冠最外層，人體最硬的組織（約 96% 礦物質）。沒有神經、無法再生，咬合面最厚約 2–2.5 mm。'},
+ {k:'dentin',n:'象牙質',kd:'牙齒的身體',c:'#e3bd72',d:'牙齒主體，淡黃色、比琺瑯質軟。布滿牙本質小管，琺瑯質磨損後就會感到酸軟。'},
+ {k:'pulp',n:'牙髓',kd:'牙神經住的地方',c:'#c93a52',d:'中心的軟組織腔。上方的髓角伸向牙尖，向下變成根管，一路通到根尖孔。'},
+ {k:'cem',n:'牙骨質',kd:'牙根的外衣',c:'#d8c094',d:'包住牙根表面的薄層，讓牙周韌帶附著，把牙齒吊掛在齒槽骨裡。'},
+ {k:'nv',n:'神經血管',kd:'會感覺痛、送營養',c:'#f2c230',d:'神經（黃）、動脈（紅）、靜脈（藍）從根尖孔進入牙髓，負責感覺與營養。'}
+];
+$('#layers').innerHTML=LY.map(l=>`<button class="btn chip" aria-pressed="true" data-k="${l.k}"><i style="background:${l.c}"></i>${l.n}</button>`).join('');
+
+const CM=['門牙','側門牙','虎牙','小大牙','小大牙','大牙','大牙','智齒'];
+const NM=['正中門齒','側門齒','犬齒','第一小臼齒','第二小臼齒','第一大臼齒','第二大臼齒','第三大臼齒（智齒）'];
+const TY=['inc','inc','can','pm','pm','mol','mol','mol'];
+/* per quadrant from midline: mesiodistal w, buccolingual d, crown h, root length L (mm) */
+const UP=[[8.5,7,10.5,13],[6.5,6,9,13],[7.5,8,10,17],[7,9,8.5,14],[6.5,9,8,14],[10,11,7.5,13],[9,11,7,12],[8.5,10,6.5,11]];
+const LO=[[5,6,9,12.5],[5.5,6,9.5,14],[7,7.5,11,16],[7,7.5,8.5,14],[7,8,8,14.5],[11,10.5,7.5,14],[10.5,10,7,13],[10,9.5,7,11]];
+const FN={inc:'切斷食物，也影響發音與外觀',can:'撕裂食物，是口內最長的牙根，穩定咬合',pm:'撕裂並初步磨碎食物',mol:'主要的研磨牙，承受最大咬合力'};
+const TILT={up:[.3,.26,.14,.04,.03,0,0,0],lo:[.2,.18,.1,0,0,-.04,-.05,-.06]};
+const OB=[1.7,1.4,.7,0,0,0,0,0];
+
+if(!window.THREE){$('#load').textContent='3D 程式庫載入失敗，請重新整理頁面。';}
+else{
+const T=THREE,stage=$('#stage'),ov=$('#ov');
+const R=new T.WebGLRenderer({antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.localClippingEnabled=true;R.outputEncoding=T.sRGBEncoding;
+R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.9;R.physicallyCorrectLights=false;
+stage.prepend(R.domElement);$('#load').remove();
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(32,1,1,2000);
+const ctr=new T.OrbitControls(cam,R.domElement);ctr.enableDamping=true;ctr.enablePan=false;ctr.autoRotateSpeed=1.2;
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
+const lin=c=>new T.Color(c).convertSRGBToLinear();
+
+/* ---------- studio environment for wet reflections ---------- */
+{
+ const es=new T.Scene();
+ es.add(new T.Mesh(new T.SphereGeometry(50,32,16),new T.MeshBasicMaterial({color:0x5c6266,side:T.BackSide})));
+ [[0,40,10,60,30,4],[-45,10,25,20,40,2.2],[45,5,20,20,40,1.2],[0,10,-45,50,20,2.5]].forEach(a=>{
+  const m=new T.Mesh(new T.PlaneGeometry(a[3],a[4]),new T.MeshBasicMaterial({color:new T.Color(a[5],a[5],a[5]),side:T.DoubleSide}));
+  m.position.set(a[0],a[1],a[2]);m.lookAt(0,0,0);es.add(m);});
+ const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(es,.03).texture;
+}
+/* ---------- three-point lighting ---------- */
+scene.add(new T.HemisphereLight(0xffffff,0x6f6a66,.32));
+const key=new T.DirectionalLight(0xfff1e2,1.35);key.position.set(-70,90,100);
+const fill=new T.DirectionalLight(0xd8e6ff,.55);fill.position.set(100,10,60);
+const rim=new T.DirectionalLight(0xffffff,1.25);rim.position.set(20,60,-130);
+scene.add(key,fill,rim);
+
+/* ---------- procedural textures ---------- */
+function canvasTex(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=T.RepeatWrapping;t.flipY=false;t.anisotropy=4;return t;}
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const gumTex=canvasTex(512,512,(g,w,h)=>{
+ const gr=g.createLinearGradient(0,0,0,h);
+ gr.addColorStop(0,'#e8867c');gr.addColorStop(.06,'#dd6d66');gr.addColorStop(.3,'#d4625e');gr.addColorStop(.55,'#c04e51');gr.addColorStop(1,'#a63c44');
+ g.fillStyle=gr;g.fillRect(0,0,w,h);
+ for(let i=0;i<2600;i++){const y=rnd()*h*.45;g.fillStyle=rnd()<.5?'rgba(255,215,200,.16)':'rgba(140,40,40,.14)';g.beginPath();g.arc(rnd()*w,y,.6+rnd()*1.2,0,7);g.fill();}
+ for(let i=0;i<120;i++){
+  let x=rnd()*w,y=h*(.35+rnd()*.65);g.strokeStyle=`rgba(${150+rnd()*40|0},${20+rnd()*20|0},40,${.18+rnd()*.3})`;g.lineWidth=.5+rnd()*1.3;g.beginPath();g.moveTo(x,y);
+  for(let k=0;k<8;k++){x+=(rnd()-.5)*36;y+=(rnd()-.35)*30;g.lineTo(x,y);}g.stroke();
+ }
+});
+const boneTex=canvasTex(256,256,(g,w,h)=>{
+ g.fillStyle='#e9dcc0';g.fillRect(0,0,w,h);
+ for(let i=0;i<900;i++){g.fillStyle=`rgba(${150+rnd()*40|0},${110+rnd()*30|0},70,${.12+rnd()*.25})`;g.beginPath();g.ellipse(rnd()*w,rnd()*h,1+rnd()*3.5,1+rnd()*2.5,rnd()*3,0,7);g.fill();}
+});
+boneTex.wrapT=T.RepeatWrapping;
+const shTex=canvasTex(256,256,(g,w,h)=>{const r=g.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);r.addColorStop(0,'rgba(20,30,32,.55)');r.addColorStop(1,'rgba(20,30,32,0)');g.fillStyle=r;g.fillRect(0,0,w,h);});
+
+/* ---------- materials ---------- */
+const plane=new T.Plane(new T.Vector3(0,0,-1),999);
+const phys=(o,clip)=>new T.MeshPhysicalMaterial(Object.assign({roughness:.45,metalness:0,side:T.DoubleSide,clippingPlanes:clip?[plane]:[]},o));
+const M={
+ enamel:phys({vertexColors:true,roughness:.3,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.55}),
+ cem:phys({color:lin('#dcc395'),roughness:.72,envMapIntensity:.4}),
+ gum:phys({map:gumTex,vertexColors:true,roughness:.34,clearcoat:.85,clearcoatRoughness:.2,sheen:new T.Color('#c98a80'),emissive:lin('#5a0d0d'),emissiveIntensity:.12,envMapIntensity:.75,transparent:true}),
+ bone:phys({map:boneTex,roughness:.85,transparent:true,opacity:.75,envMapIntensity:.3})
+};
+M.hi=M.enamel.clone();M.hi.emissive=lin('#0f7c80');M.hi.emissiveIntensity=.45;
+
+/* ---------- tooth geometry ---------- */
+const CC={cerv:new T.Color('#e0cfa8'),body:new T.Color('#f4f1ea'),tip:new T.Color('#fbfaf6'),edge:new T.Color('#e9eef1')};
+function crown(t,w,d,h,s,res,horn,col){
+ const g=new T.SphereGeometry(1,res,Math.round(res*.75)),p=g.attributes.position,v=new T.Vector3(),c0=h*.35,cs=[],c=new T.Color();
+ const cu=t==='mol'?[[.46,.42],[-.46,.42],[.46,-.4],[-.46,-.4],[.12,.66]]:t==='pm'?[[0,.48],[0,-.42]]:t==='can'?[[0,.1]]:[];
+ const ex=t==='inc'?.5:t==='can'?.78:.74,ez=t==='inc'?.78:.75;
+ const ch=h*(t==='mol'?.1:t==='pm'?.12:t==='can'?.1:0)*horn,cw=t==='can'?.55:.085;
+ for(let i=0;i<p.count;i++){
+  v.fromBufferAttribute(p,i);v.x=Math.sign(v.x)*Math.pow(Math.abs(v.x),ex);v.z=Math.sign(v.z)*Math.pow(Math.abs(v.z),ez);
+  let x=v.x*w/2,z=v.z*d/2,y,gr=0;const up=Math.max(v.y,0);
+  if(v.y>=0){
+   y=c0+(h-c0)*Math.pow(v.y,t==='inc'?.3:.55);
+   let b=0;for(const[cx,cz]of cu)b+=Math.exp(-((v.x-cx)**2+(v.z-cz)**2)/cw);
+   y+=ch*b*Math.pow(up,1.5);
+   if(t==='inc'){z*=1-.7*up*up;if(v.z<0)z*=1-.3*up;x*=1+.06*up;}
+   if(t==='can'){z*=1-.38*up;x*=1-.12*up*up;}
+   if(t==='mol'||t==='pm'){
+    const gc=Math.exp(-v.z*v.z/.009)*(1-sm(.6,.85,Math.abs(v.x)));
+    const gb=t==='mol'?Math.exp(-v.x*v.x/.007)*sm(.12,.35,Math.abs(v.z))*(1-sm(.75,.95,Math.abs(v.z))):0;
+    gr=Math.max(gc,gb)*Math.pow(up,1.2);y-=h*.075*gr*horn;
+    y-=h*.04*Math.exp(-(v.x*v.x+v.z*v.z)/.04)*up;
+   }
+  }else{y=c0*(1+v.y);const k=1-.2*v.y*v.y;x*=k;z*=k;}
+  p.setXYZ(i,x*s,y*s+(1-s)*h*.08,z*s);
+  if(col){
+   const f=Math.min(1,Math.max(0,y/h));
+   c.copy(CC.cerv).lerp(CC.body,sm(0,.5,f));
+   if(t==='inc'||t==='can')c.lerp(CC.edge,sm(.8,1,f)*.7);else c.lerp(CC.tip,sm(.7,1,f)*.6);
+   let ao=1-.42*sm(.68,1,Math.abs(v.x))*(1-.3*up)-.25*(1-sm(0,.25,f))-.55*gr;
+   if(t==='mol'||t==='pm')ao-=.12*(1-sm(.15,.5,Math.hypot(v.x,v.z)))*up;
+   c.multiplyScalar(Math.max(.35,ao));cs.push(c.r,c.g,c.b);
+  }
+ }
+ if(col)g.setAttribute('color',new T.Float32BufferAttribute(cs,3));
+ g.computeVertexNormals();return g;
+}
+function rootsOf(t,jaw,w,d,L){
+ const one=[{a:w*.3,b:d*.37,l:L,x:0,z:0,sx:0,sz:t==='inc'?-.8:-.4}];
+ if(t!=='mol')return one;
+ const tr={a:w*.34,b:d*.39,l:4.5,x:0,z:0,sx:0,sz:0};
+ if(jaw==='lo')return[tr,{a:w*.17,b:d*.35,l:L,x:-w*.24,z:0,sx:-1.2,sz:0},{a:w*.16,b:d*.33,l:L*.94,x:w*.24,z:0,sx:.8,sz:0}];
+ return[tr,{a:w*.14,b:d*.15,l:L*.92,x:-w*.22,z:d*.2,sx:-1,sz:1},{a:w*.13,b:d*.14,l:L*.88,x:w*.22,z:d*.2,sx:.8,sz:.9},{a:w*.19,b:d*.19,l:L,x:0,z:-d*.22,sx:0,sz:-2.2}];
+}
+const rootAt=(r,t,ls)=>new T.Vector3(r.x+r.sx*t*t,1-t*r.l*ls,r.z+r.sz*t*t);
+function rootGeo(r,s,ls,res){
+ const pts=[];for(let i=0;i<=28;i++){const t=i/28;pts.push(new T.Vector2((1-.68*t)*Math.sqrt(Math.max(0,1-Math.pow(t,6)))+.001,-t));}
+ const g=new T.LatheGeometry(pts,res),p=g.attributes.position,v=new T.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const t=-v.y,c=rootAt(r,t,ls);p.setXYZ(i,v.x*r.a*s+c.x,c.y,v.z*r.b*s+c.z);}
+ g.computeVertexNormals();return g;
+}
+
+/* ---------- arches ---------- */
+const mkCurve=k=>new T.CatmullRomCurve3([[-27,-56],[-26.5,-8],[-21.5,7],[-12.5,18.5],[0,23.5],[12.5,18.5],[21.5,7],[26.5,-8],[27,-56]].map(a=>new T.Vector3(a[0]*k,0,a[1]*k)),false,'centripetal');
+const teeth=[],pick=[],jaws={},RS=.6;
+function buildJaw(jaw){
+ const tab=jaw==='up'?UP:LO,cv=mkCurve(jaw==='up'?1:.9),Lc=cv.getLength(),sgn=jaw==='up'?1:-1;
+ const grp=new T.Group(),list=[];
+ [-1,1].forEach(side=>{let s=0;tab.forEach((a,i)=>{
+  const[w,d,h,L]=a;s+=w/2;const u=.5+side*s/Lc;s+=w/2+.12;
+  const q=jaw==='up'?(side<0?1:2):(side<0?4:3);
+  list.push({jaw,i,w,d,h,L,u,t:TY[i],ob:jaw==='up'?OB[i]:0,fdi:q*10+i+1,side:q===1||q===4?'右':'左',cv,sgn});
+ });});
+ list.forEach(o=>{
+  const p=cv.getPointAt(o.u),tg=cv.getTangentAt(o.u),n=new T.Vector3(-tg.z,0,tg.x),up=new T.Vector3(0,1,0);
+  const m=new T.Matrix4();
+  if(jaw==='up')m.makeBasis(tg.clone().negate(),up.clone().negate(),n);else m.makeBasis(tg,up,n);
+  m.setPosition(p.x,sgn*(o.h+.6-o.ob),p.z);
+  m.multiply(new T.Matrix4().makeRotationX(TILT[jaw][o.i]));
+  const g=new T.Group();g.applyMatrix4(m);
+  const e=new T.Mesh(crown(o.t,o.w,o.d,o.h,1,64,1,true),M.enamel);g.add(e);o.mesh=e;o.grp=g;
+  rootsOf(o.t,jaw,o.w,o.d,o.L).forEach(r=>{const rm=new T.Mesh(rootGeo(r,1,RS,24),M.cem);rm.userData.id=teeth.length;g.add(rm);pick.push(rm);});
+  e.userData.id=teeth.length;pick.push(e);teeth.push(o);grp.add(g);
+ });
+ list.sort((a,b)=>a.u-b.u);
+ const at=(u,f)=>{if(u<=list[0].u)return list[0][f];if(u>=list[list.length-1].u)return list[list.length-1][f];let i=0;while(list[i+1].u<u)i++;const A=list[i],B=list[i+1],k=sm(0,1,(u-A.u)/(B.u-A.u));return A[f]+(B[f]-A[f])*k;};
+ const near=u=>list.reduce((a,b)=>Math.abs(b.u-u)<Math.abs(a.u-u)?b:a);
+ const topY=Math.max(...list.map(o=>o.h+.6-o.ob+o.L*RS));
+ const A0=list[0],A1=list[list.length-1],u0=A0.u-(A0.w/2+2.2)/Lc,u1=A1.u+(A1.w/2+2.2)/Lc;
+ function sweep(kind){
+  const N=520,Mp=44,pos=[],uv=[],col=[],idx=[];
+  for(let j=0;j<=N;j++){
+   const u=u0+(u1-u0)*j/N,p=cv.getPointAt(u),tg=cv.getTangentAt(u),n=new T.Vector3(-tg.z,0,tg.x);
+   const Tn=near(u),f=Math.min(1,Math.abs(u-Tn.u)*Lc/(Tn.w/2+.06)),s=Math.abs(u-.5)*Lc,ant=1-sm(20,30,s);
+   const cej=at(u,'h')+.6-at(u,'ob'),D=at(u,'d')/2,LL=at(u,'L');
+   let g,yb,W,top;
+   if(kind==='gum'){g=cej-.9-(1.5+1.9*ant)*Math.pow(f,2.4);yb=topY+2.2;W=D+1.7;top=D+.28;}
+   else{g=cej+1.7-.7*Math.pow(f,2);yb=topY+1.4;W=D+1.0;top=D+.55;}
+   const P=[[top,g],[top+.7,g+1],[top+1.3,g+3],[W,g+6],[W+.25,(g+yb)/2+1],[W-.2,yb-4],[W*.7,yb-1],[0,yb],[-W*.7,yb-1],[-W+.2,yb-4],[-W-.25,(g+yb)/2+1],[-W,g+6],[-top-1.3,g+3],[-top-.7,g+1],[-top,g],[-D*.5,g+.3],[0,g+.45],[D*.5,g+.3]];
+   const crv=new T.CatmullRomCurve3(P.map(a=>new T.Vector3(a[0],a[1],0)),true,'centripetal'),pts=crv.getSpacedPoints(Mp);pts.pop();
+   let e=Math.min(1,Math.min(j,N-j)/(N*.035));e=Math.sin(e*Math.PI/2);const cy=(g+yb)/2;
+   pts.forEach(q=>{
+    const pn=q.x*e,py=cy+(q.y-cy)*e;
+    pos.push(p.x+n.x*pn,sgn*py,p.z+n.z*pn);
+    uv.push((u-u0)*Lc/28,Math.min(1,Math.max(0,(py-g)/(yb-g))));
+    let ao=1;
+    if(kind==='gum'){const dm=py-g;ao=1-.5*Math.exp(-dm*dm/.35)*sm(D*.6,D+.3,Math.abs(pn))-.25*Math.exp(-dm*dm/1.2)*f*(Math.abs(pn)<D?1:0);}
+    col.push(ao,ao,ao);
+   });
+  }
+  for(let j=0;j<N;j++)for(let k=0;k<Mp;k++){const a=j*Mp+k,b=j*Mp+(k+1)%Mp,c=a+Mp,d2=b+Mp;idx.push(a,b,c,b,d2,c);}
+  const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setAttribute('color',new T.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();
+  return geo;
+ }
+ const gum=new T.Mesh(sweep('gum'),M.gum),bone=new T.Mesh(sweep('bone'),M.bone);bone.visible=false;gum.renderOrder=2;
+ grp.add(gum,bone);
+ return{grp,gum,bone,list,cv,Lc,at,sgn};
+}
+jaws.up=buildJaw('up');jaws.lo=buildJaw('lo');
+const arch=new T.Group(),piv=new T.Group();
+piv.position.set(0,12,-52);jaws.lo.grp.position.set(0,-12,52);piv.add(jaws.lo.grp);arch.add(jaws.up.grp,piv);scene.add(arch);
+const shadow=new T.Mesh(new T.PlaneGeometry(110,110),new T.MeshBasicMaterial({map:shTex,transparent:true,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;shadow.position.set(0,-36,-8);arch.add(shadow);
+
+/* ---------- callouts ---------- */
+let cos=[];
+function clearCo(){cos.forEach(c=>c.el.remove());cos=[];ov.innerHTML='';}
+function addCo(text,sub,obj,local,occ){
+ const el=document.createElement('div');el.className='co';el.innerHTML=`${text}${sub?`<small>${sub}</small>`:''}`;stage.appendChild(el);
+ const ln=document.createElementNS('http://www.w3.org/2000/svg','line'),dt=document.createElementNS('http://www.w3.org/2000/svg','circle');dt.setAttribute('r',2.4);ov.append(ln,dt);
+ cos.push({el,ln,dt,obj,local:new T.Vector3(...local),occ,vis:true,k:null});
+}
+const byFdi=f=>teeth.find(t=>t.fdi===f);
+function gumPt(j,fdi,dy,out){const o=byFdi(fdi),p=j.cv.getPointAt(o.u),tg=j.cv.getTangentAt(o.u),n=new T.Vector3(-tg.z,0,tg.x),D=o.d/2+out;return[p.x+n.x*D,j.sgn*(o.h+.6-o.ob+dy),p.z+n.z*D];}
+function archCo(){
+ clearCo();
+ const tp=(f,k=.55)=>{const o=byFdi(f);return[o.mesh,[0,o.h*k,o.d/2*.9]];};
+ addCo('門牙','正中門齒・切斷食物',...tp(11),1);
+ addCo('下排門牙','下顎門齒',...tp(31),1);
+ addCo('虎牙','犬齒・撕裂食物',...tp(23),1);
+ addCo('小大牙','小臼齒・撕裂與磨碎',...tp(24),1);
+ addCo('大牙','大臼齒・磨碎食物',...tp(46,.6),1);
+ addCo('牙肉','牙齦',jaws.lo.grp,gumPt(jaws.lo,43,3.5,1.9),1);
+ addCo('牙縫的牙肉','齒間乳頭',jaws.up.grp,(()=>{const a=byFdi(11),p=jaws.up.cv.getPointAt(.5),D=a.d/2+.3;return[p.x,a.h+.6-a.ob-2.6,p.z+D];})(),1);
+ if(xr)addCo('牙床骨頭','齒槽骨・抓住牙根',jaws.lo.grp,gumPt(jaws.lo,34,9,2.1),0);
+}
+const pv=new T.Vector3(),cp=new T.Vector3(),ray=new T.Raycaster();let frame=0,showCo=true;
+function drawCo(){
+ const w=stage.clientWidth,h=stage.clientHeight,cx=w/2,cy=h*.47,off=w<520?38:58;frame++;
+ const occl=frame%6===0?[...pick.filter(m=>m.visible&&visible(m)),...(xr?[]:[jaws.up.gum,jaws.lo.gum].filter(visible))]:null;
+ const placed=[];
+ for(const c of cos){
+  c.obj.updateWorldMatrix(true,false);pv.copy(c.local);c.obj.localToWorld(pv);
+  if(occl&&c.occ){cp.copy(pv).sub(cam.position);const dist=cp.length();ray.set(cam.position,cp.normalize());ray.far=dist-1.2;c.vis=ray.intersectObjects(occl).length===0;}
+  if(!visible(c.obj))c.vis=false;
+  pv.project(cam);
+  const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,on=showCo&&c.vis&&pv.z<1;
+  c.el.style.opacity=on?1:0;c.ln.style.opacity=c.dt.style.opacity=on?1:0;
+  if(!on)continue;
+  let dx=x-cx,dy=y-cy,L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
+  const qx=x+dx*off*1.4,qy=y+dy*off,ew=c.el.offsetWidth,eh=c.el.offsetHeight;
+  let lx=dx>=0?qx+4:qx-ew-4;lx=Math.min(Math.max(lx,6),w-ew-6);let ly=Math.min(Math.max(qy-eh/2,6),h-eh-6);
+  for(let it=0;it<6;it++){const hit=placed.find(r=>lx<r[0]+r[2]&&lx+ew>r[0]&&ly<r[1]+r[3]+2&&ly+eh+2>r[1]);if(!hit)break;ly=dy<0?hit[1]-eh-3:hit[1]+hit[3]+3;}
+  ly=Math.min(Math.max(ly,6),h-eh-6);placed.push([lx,ly,ew,eh]);
+  c.el.style.transform=`translate(${lx|0}px,${ly|0}px)`;
+  c.ln.setAttribute('x1',x);c.ln.setAttribute('y1',y);c.ln.setAttribute('x2',dx>=0?lx-2:lx+ew+2);c.ln.setAttribute('y2',ly+eh/2);
+  c.dt.setAttribute('cx',x);c.dt.setAttribute('cy',y);
+ }
+}
+function visible(o){while(o){if(!o.visible)return false;o=o.parent;}return true;}
+
+/* ---------- detail ---------- */
+const det=new T.Group();det.visible=false;scene.add(det);
+const DM={enamel:phys({vertexColors:true,roughness:.26,clearcoat:1,clearcoatRoughness:.1},1),dentin:phys({color:lin('#e3bd72'),roughness:.6},1),pulp:phys({color:lin('#c93a52'),roughness:.45,clearcoat:.6},1),cem:phys({color:lin('#dcc395'),roughness:.75},1),
+ nerve:phys({color:lin('#f2c230'),roughness:.4},1),art:phys({color:lin('#d8283c'),roughness:.4},1),vein:phys({color:lin('#3b62c9'),roughness:.4},1)};
+const parts={},vis={};LY.forEach(l=>vis[l.k]=true);let cur=null;
+function buildDetail(o){
+ det.clear();LY.forEach(l=>{parts[l.k]=new T.Group();det.add(parts[l.k]);});
+ const add=(k,g,m)=>parts[k].add(new T.Mesh(g,m));
+ add('enamel',crown(o.t,o.w,o.d,o.h,1,120,1,true),DM.enamel);
+ add('dentin',crown(o.t,o.w,o.d,o.h,.82,96,1.1,false),DM.dentin);
+ add('pulp',crown(o.t,o.w,o.d,o.h,.4,72,2.6,false),DM.pulp);
+ const rs=rootsOf(o.t,o.jaw,o.w,o.d,o.L);
+ rs.forEach((r,i)=>{
+  add('cem',rootGeo(r,1,1,64),DM.cem);add('dentin',rootGeo(r,.86,.985,56),DM.dentin);
+  if(i===0&&rs.length>1){add('pulp',rootGeo(r,.42,.8,40),DM.pulp);return;}
+  add('pulp',rootGeo(r,.2,.96,32),DM.pulp);
+  [[0,DM.nerve,.11],[.18,DM.art,.08],[-.18,DM.vein,.09]].forEach(([off,m,rad])=>{
+   const pts=[];for(let k=0;k<=12;k++){const t=1.12-k*.1;const c=rootAt(r,Math.max(t,0),.96);if(t>1)c.y-=(t-1)*r.l*.6;c.x+=off*r.a*.4;pts.push(c);}
+   pts.push(new T.Vector3(off*.6,o.h*.18,0),new T.Vector3(off*1.2,o.h*.3,off));
+   add('nv',new T.TubeGeometry(new T.CatmullRomCurve3(pts),64,rad,8),m);
+  });
+ });
+ LY.forEach(l=>parts[l.k].visible=vis[l.k]);
+ const mr=rs.reduce((a,r)=>Math.max(a,r.l),0);o.top=o.h;o.bot=1-mr;
+ clearCo();
+ const an={enamel:[o.w*.3,o.h*.85,o.d*.3],dentin:[-o.w*.36,-mr*.12,0],pulp:[0,o.h*.3,0],cem:[o.w*.28,-mr*.55,o.d*.25],nv:[0,-mr*1.04,0]};
+ LY.forEach(l=>addCo(l.n,l.kd,parts[l.k],an[l.k],0));
+}
+
+/* ---------- camera + size ---------- */
+let tw=null;
+function go(pos,tgt){tw={fp:cam.position.clone(),tp:new T.Vector3(...pos),ft:ctr.target.clone(),tt:new T.Vector3(...tgt),t:0};}
+const AV={front:[[0,6,130],[0,-2,0]],three:[[-80,30,100],[0,-2,-4]],side:[[125,12,8],[0,-2,-8]],top:[[0,125,18],[0,-12,-6]]};
+const dist=()=>stage.clientWidth<520?1.45:1;
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(stage);size();
+cam.position.set(...AV.three[0].map(x=>x*dist()));ctr.target.set(...AV.three[1]);ctr.minDistance=50;ctr.maxDistance=360;
+
+/* ---------- arch controls ---------- */
+let xr=false;
+const setOpen=()=>{const v=+$('#open').value;piv.rotation.x=v/100*.42;$('#openO').textContent=Math.round(v/100*24)+'°';};
+$('#open').addEventListener('input',setOpen);setOpen();
+const tg=(b,f)=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);f(on);});
+tg($('#xray'),on=>{xr=on;M.gum.opacity=on?.28:1;M.gum.depthWrite=!on;['up','lo'].forEach(j=>jaws[j].bone.visible=on);archCo();});
+tg($('#upB'),on=>jaws.up.grp.visible=on);
+tg($('#loB'),on=>jaws.lo.grp.visible=on);
+tg($('#coB'),on=>showCo=on);
+tg($('#spinA'),on=>ctr.autoRotate=on);
+document.querySelectorAll('[data-av]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.av,v=AV[k],ub=$('#upB'),show=k!=='top';jaws.up.grp.visible=show;ub.setAttribute('aria-pressed',show);if(!jaws.lo.grp.visible){jaws.lo.grp.visible=true;$('#loB').setAttribute('aria-pressed','true');}go(v[0].map(x=>x*dist()),v[1]);}));
+archCo();
+
+/* ---------- picking ---------- */
+const pt=new T.Vector2();let down=null,sel=null;
+R.domElement.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY};tw=null;});
+R.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>6||cur)return;
+ const r=R.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(pt,cam);ray.far=Infinity;const hit=ray.intersectObjects(pick.filter(visible))[0];
+ select(hit?hit.object.userData.id:null);
+});
+const kid=o=>`${o.jaw==='up'?'上排':'下排'}${CM[o.i]}`;
+const nameOf=o=>`${o.side}${o.jaw==='up'?'上':'下'}${NM[o.i]}（${o.fdi}）`;
+function select(id){
+ if(sel!=null)teeth[sel].mesh.material=M.enamel;
+ sel=id;if(id==null){$('#sheet').hidden=true;return;}
+ const o=teeth[id];o.mesh.material=M.hi;
+ $('#shN').textContent=kid(o);$('#shD').textContent=`${nameOf(o)}・${FN[o.t]}`;$('#sheet').hidden=false;
+}
+
+/* ---------- detail mode ---------- */
+const rootN=o=>rootsOf(o.t,o.jaw,o.w,o.d,o.L).length-(o.t==='mol'?1:0);
+const dD=()=>(cur.top-cur.bot)*2.1*dist();
+$('#pull').addEventListener('click',()=>{
+ const o=teeth[sel];cur=o;buildDetail(o);
+ arch.visible=false;det.visible=true;$('#sheet').hidden=true;$('#back').hidden=false;$('#hint').textContent='拖曳旋轉 · 雙指縮放';
+ $('#tag').hidden=false;$('#tgN').textContent=kid(o);$('#tgD').textContent=`${NM[o.i]}・${FN[o.t]}`;
+ $('#archCtl').hidden=true;$('#detCtl').hidden=false;
+ $('#ttl').textContent=kid(o);$('#sub').textContent=`牙位 ${o.fdi}（國際 FDI 編號）・拉「剖面」切開、拉「拆解」把各層分開。`;
+ $('#info').innerHTML=`<h3>${kid(o)}</h3><p>正式名稱：${nameOf(o)}<br>${FN[o.t]}。</p><dl><dt>牙冠寬</dt><dd>約 ${o.w} mm</dd><dt>牙冠高</dt><dd>約 ${o.h} mm</dd><dt>牙根長</dt><dd>約 ${o.L} mm</dd><dt>牙根數</dt><dd>${rootN(o)} 根</dd></dl>`;
+ $('#cut').value=0;$('#exp').value=0;upd();
+ ctr.autoRotate=$('#spinD').getAttribute('aria-pressed')==='true'&&!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ det.position.y=-(o.top+o.bot)/2;const D=dD();ctr.target.set(0,0,0);
+ cam.position.set(D*.35,D*.12,D);ctr.minDistance=8;ctr.maxDistance=160;
+ scrollTo({top:0,behavior:'smooth'});
+});
+$('#back').addEventListener('click',()=>{
+ cur=null;det.visible=false;arch.visible=true;$('#back').hidden=true;$('#tag').hidden=true;
+ $('#archCtl').hidden=false;$('#detCtl').hidden=true;$('#ttl').textContent='3D 全口齒模';$('#sub').textContent='手指拖曳旋轉、雙指縮放。點任何一顆牙，就能把它拆下來看內部構造。';
+ $('#hint').textContent='單指拖曳旋轉 · 雙指縮放 · 點牙齒選取';
+ ctr.autoRotate=$('#spinA').getAttribute('aria-pressed')==='true';ctr.minDistance=50;ctr.maxDistance=360;
+ plane.constant=999;cam.position.set(...AV.three[0].map(x=>x*dist()));ctr.target.set(...AV.three[1]);archCo();select(sel);
+});
+function upd(){
+ if(!cur)return;const c=+$('#cut').value,x=+$('#exp').value/100;
+ plane.constant=c===0?999:cur.d/2+.5-c/100*(cur.d+1);
+ $('#cutO').textContent=c===0?'未切':c+'%';$('#expO').textContent=x===0?'組合':Math.round(x*100)+'%';
+ parts.enamel.position.y=x*cur.h*.9;parts.cem.position.y=-x*cur.L*.45;
+ parts.pulp.position.x=parts.nv.position.x=x*cur.w*1.6;parts.nv.position.y=-x*cur.L*.15;
+}
+$('#cut').addEventListener('input',upd);$('#exp').addEventListener('input',upd);
+$('#layers').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;vis[k]=!vis[k];b.setAttribute('aria-pressed',vis[k]);if(parts[k])parts[k].visible=vis[k];});
+tg($('#spinD'),on=>ctr.autoRotate=on);
+tg($('#coD'),on=>showCo=on);
+document.querySelectorAll('[data-dv]').forEach(b=>b.addEventListener('click',()=>{if(!cur)return;const D=dD();
+ const v={front:[0,0,D],side:[D,0,0],top:[0,D,.01]}[b.dataset.dv];ctr.autoRotate=false;$('#spinD').setAttribute('aria-pressed','false');go(v,[0,0,0]);}));
+
+/* ---------- loop ---------- */
+(function loop(){
+ requestAnimationFrame(loop);
+ if(tw){tw.t=Math.min(1,tw.t+.035);const k=1-Math.pow(1-tw.t,3);cam.position.lerpVectors(tw.fp,tw.tp,k);ctr.target.lerpVectors(tw.ft,tw.tt,k);if(tw.t>=1)tw=null;}
+ ctr.update();
+ key.position.copy(cam.position).applyAxisAngle(new T.Vector3(0,1,0),.6).add(new T.Vector3(0,60,0));
+ rim.position.copy(cam.position).multiplyScalar(-1).add(new T.Vector3(0,70,0));
+ R.render(scene,cam);drawCo();
+})();
+}
+}
+</script>
+</body>
+</html>
