@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC
 h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
 [hidden]{display:none!important}
-:root.embed{color-scheme:light}.embed body{background:#f3faf8}.embed header,.embed .kid,.embed .ctl{display:none!important}.embed .wrap{max-width:none;padding:0}.embed .stage{height:100vh;min-height:0;border:0;border-radius:0}.embed .hint{font-size:12px}.embed .co{font-size:16px;font-weight:700}@media(max-width:300px){.embed .hint{display:none}}.embed .sheet{left:8px;right:8px;bottom:8px;padding:8px 10px}.embed .sheet b{font-size:15px}
+:root.embed{color-scheme:light}.embed,.embed body{background:transparent}.embed header,.embed .kid,.embed .ctl{display:none!important}.embed .wrap{max-width:none;padding:0}.embed .stage{height:100vh;min-height:0;border:0;border-radius:0;background:none}.embed .hint{font-size:12px}.embed .co{font-size:16px;font-weight:700}@media(max-width:300px){.embed .hint{display:none}}.embed .sheet{left:8px;right:8px;bottom:8px;padding:8px 10px}.embed .sheet b{font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -556,7 +556,7 @@ tg($('#coD'),on=>showCo=on);
 document.querySelectorAll('[data-dv]').forEach(b=>b.addEventListener('click',()=>{if(!cur)return;const D=dD();
  const v={front:[0,0,D],side:[D,0,0],top:[0,D,.01]}[b.dataset.dv];ctr.autoRotate=false;$('#spinD').setAttribute('aria-pressed','false');go(v,[0,0,0]);}));
 
-if(EMB){$('#pull').textContent='放大看這顆 ↗';$('#hint').textContent='拖曳旋轉 · 點牙齒';}
+if(EMB){$('#pull').textContent='放大看這顆 ↗';$('#hint').hidden=true;shadow.visible=false;}
 if(FCOL[FOCUS]){
  $('#open').value=FOCUS==='inc'?18:40;setOpen();arch.updateMatrixWorld(true);
  const F={inc:[11,21,31,41],can:[13,43],pm:[14,15,44,45],mol:[16,17,46,47]}[FOCUS],c=new T.Vector3(),v=new T.Vector3();
