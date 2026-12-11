@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC
 h1{font-size:clamp(26px,4.5vw,40px);line-height:1.1;margin:0;text-wrap:balance;font-weight:700}
 .wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
 [hidden]{display:none!important}
-.embed header,.embed .kid,.embed #archCtl .small{display:none}.embed .wrap{max-width:none;padding:0 12px}.embed .wrap:has(#stage){padding:0}.embed .stage{height:calc(100vh - 124px);min-height:240px;border-radius:0;border-width:0 0 1px}.embed .ctl{padding-top:10px}
+:root.embed{color-scheme:light}.embed body{background:#f3faf8}.embed header,.embed .kid,.embed .ctl{display:none!important}.embed .wrap{max-width:none;padding:0}.embed .stage{height:100vh;min-height:0;border:0;border-radius:0}.embed .hint{font-size:12px}.embed .co{font-size:16px;font-weight:700}@media(max-width:300px){.embed .hint{display:none}}.embed .sheet{left:8px;right:8px;bottom:8px;padding:8px 10px}.embed .sheet b{font-size:15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -207,6 +207,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <script>
 {
 const $=s=>document.querySelector(s);
+const QS=new URLSearchParams(location.search),EMB=QS.has('embed'),FOCUS=QS.get('focus'),FTOOTH=+QS.get('tooth')||0;
+const FCOL={inc:'#3D7FE0',can:'#F08A24',pm:'#1E9E6A',mol:'#8A5CF0'};
 const LY=[
  {k:'enamel',n:'琺瑯質',kd:'牙齒的盔甲',c:'#f4eedf',d:'牙冠最外層，人體最硬的組織（約 96% 礦物質）。沒有神經、無法再生，咬合面最厚約 2–2.5 mm。'},
  {k:'dentin',n:'象牙質',kd:'牙齒的身體',c:'#e3bd72',d:'牙齒主體，淡黃色、比琺瑯質軟。布滿牙本質小管，琺瑯質磨損後就會感到酸軟。'},
@@ -284,6 +286,7 @@ const M={
  bone:phys({map:boneTex,roughness:.85,transparent:true,opacity:.75,envMapIntensity:.3})
 };
 M.hi=M.enamel.clone();M.hi.emissive=lin('#0f7c80');M.hi.emissiveIntensity=.45;
+if(FCOL[FOCUS]){M.foc=M.enamel.clone();M.foc.color=new T.Color('#ffffff').lerp(new T.Color(FCOL[FOCUS]),.6);M.foc.emissive=lin(FCOL[FOCUS]);M.foc.emissiveIntensity=.3;}
 
 /* ---------- tooth geometry ---------- */
 const CC={cerv:new T.Color('#e0cfa8'),body:new T.Color('#f4f1ea'),tip:new T.Color('#fbfaf6'),edge:new T.Color('#e9eef1')};
@@ -354,7 +357,7 @@ function buildJaw(jaw){
   m.setPosition(p.x,sgn*(o.h+.6-o.ob),p.z);
   m.multiply(new T.Matrix4().makeRotationX(TILT[jaw][o.i]));
   const g=new T.Group();g.applyMatrix4(m);
-  const e=new T.Mesh(crown(o.t,o.w,o.d,o.h,1,64,1,true),M.enamel);g.add(e);o.mesh=e;o.grp=g;
+  o.base=(M.foc&&o.t===FOCUS)?M.foc:M.enamel;const e=new T.Mesh(crown(o.t,o.w,o.d,o.h,1,64,1,true),o.base);g.add(e);o.mesh=e;o.grp=g;
   rootsOf(o.t,jaw,o.w,o.d,o.L).forEach(r=>{const rm=new T.Mesh(rootGeo(r,1,RS,24),M.cem);rm.userData.id=teeth.length;g.add(rm);pick.push(rm);});
   e.userData.id=teeth.length;pick.push(e);teeth.push(o);grp.add(g);
  });
@@ -411,6 +414,7 @@ function gumPt(j,fdi,dy,out){const o=byFdi(fdi),p=j.cv.getPointAt(o.u),tg=j.cv.g
 function archCo(){
  clearCo();
  const tp=(f,k=.55)=>{const o=byFdi(f);return[o.mesh,[0,o.h*k,o.d/2*.9]];};
+ if(FCOL[FOCUS]){const F={inc:[11,41],can:[13,43],pm:[14,44],mol:[16,46]}[FOCUS];addCo('上排'+CM[TY.indexOf(FOCUS)],'',...tp(F[0]),1);addCo('下排'+CM[TY.indexOf(FOCUS)],'',...tp(F[1],.6),1);return;}
  addCo('門牙','正中門齒・切斷食物',...tp(11),1);
  addCo('下排門牙','下顎門齒',...tp(31),1);
  addCo('虎牙','犬齒・撕裂食物',...tp(23),1);
@@ -430,7 +434,7 @@ function drawCo(){
   if(occl&&c.occ){cp.copy(pv).sub(cam.position);const dist=cp.length();ray.set(cam.position,cp.normalize());ray.far=dist-1.2;c.vis=ray.intersectObjects(occl).length===0;}
   if(!visible(c.obj))c.vis=false;
   pv.project(cam);
-  const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,on=showCo&&c.vis&&pv.z<1;
+  const x=(pv.x*.5+.5)*w,y=(-pv.y*.5+.5)*h,on=showCo&&c.vis&&pv.z<1&&!(EMB&&w<300);
   c.el.style.opacity=on?1:0;c.ln.style.opacity=c.dt.style.opacity=on?1:0;
   if(!on)continue;
   let dx=x-cx,dy=y-cy,L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
@@ -508,7 +512,7 @@ R.domElement.addEventListener('pointerup',e=>{
 const kid=o=>`${o.jaw==='up'?'上排':'下排'}${CM[o.i]}`;
 const nameOf=o=>`${o.side}${o.jaw==='up'?'上':'下'}${NM[o.i]}（${o.fdi}）`;
 function select(id){
- if(sel!=null)teeth[sel].mesh.material=M.enamel;
+ if(sel!=null)teeth[sel].mesh.material=teeth[sel].base;
  sel=id;if(id==null){$('#sheet').hidden=true;return;}
  const o=teeth[id];o.mesh.material=M.hi;
  $('#shN').textContent=kid(o);$('#shD').textContent=`${nameOf(o)}・${FN[o.t]}`;$('#sheet').hidden=false;
@@ -518,6 +522,7 @@ function select(id){
 const rootN=o=>rootsOf(o.t,o.jaw,o.w,o.d,o.L).length-(o.t==='mol'?1:0);
 const dD=()=>(cur.top-cur.bot)*2.1*dist();
 $('#pull').addEventListener('click',()=>{
+ if(EMB){const w=window.open('./?tooth='+teeth[sel].fdi,'_blank');if(w)return;}
  const o=teeth[sel];cur=o;buildDetail(o);
  arch.visible=false;det.visible=true;$('#sheet').hidden=true;$('#back').hidden=false;$('#hint').textContent='拖曳旋轉 · 雙指縮放';
  $('#tag').hidden=false;$('#tgN').textContent=kid(o);$('#tgD').textContent=`${NM[o.i]}・${FN[o.t]}`;
@@ -551,6 +556,16 @@ tg($('#coD'),on=>showCo=on);
 document.querySelectorAll('[data-dv]').forEach(b=>b.addEventListener('click',()=>{if(!cur)return;const D=dD();
  const v={front:[0,0,D],side:[D,0,0],top:[0,D,.01]}[b.dataset.dv];ctr.autoRotate=false;$('#spinD').setAttribute('aria-pressed','false');go(v,[0,0,0]);}));
 
+if(EMB){$('#pull').textContent='放大看這顆 ↗';$('#hint').textContent='拖曳旋轉 · 點牙齒';}
+if(FCOL[FOCUS]){
+ $('#open').value=FOCUS==='inc'?18:40;setOpen();arch.updateMatrixWorld(true);
+ const F={inc:[11,21,31,41],can:[13,43],pm:[14,15,44,45],mol:[16,17,46,47]}[FOCUS],c=new T.Vector3(),v=new T.Vector3();
+ F.forEach(f=>{byFdi(f).mesh.getWorldPosition(v);c.add(v);});c.divideScalar(F.length);
+ const dir=new T.Vector3(...{inc:[0,.08,1],can:[-.55,.12,.83],pm:[-.85,.15,.5],mol:[-.9,.42,.1]}[FOCUS]).normalize();
+ const asp=stage.clientWidth/Math.max(1,stage.clientHeight),D=({inc:80,can:72,pm:76,mol:88})[FOCUS]*(asp<1.3?Math.min(2,1.3/asp):1);
+ ctr.target.copy(c);cam.position.copy(c).addScaledVector(dir,D);ctr.minDistance=30;archCo();
+}
+if(FTOOTH&&byFdi(FTOOTH)){select(teeth.indexOf(byFdi(FTOOTH)));$('#pull').click();}
 /* ---------- loop ---------- */
 (function loop(){
  requestAnimationFrame(loop);
