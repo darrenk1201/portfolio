@@ -161,6 +161,17 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 .hb p{font-size:44px;color:var(--navy);font-family:'Huninn','Noto Sans TC',sans-serif}
 .h2{animation-delay:.3s}.h3{animation-delay:.6s}.h4{animation-delay:.9s}
 
+/* 3D model slide */
+.model{background:var(--mint);padding:64px 96px 124px}
+.mhead{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-bottom:28px}
+.mhead h2{margin:0}
+.mhead .tag{background:var(--coral)}
+.mside{display:flex;flex-direction:column;align-items:flex-end;gap:14px;text-align:right}
+.mside p{font-size:36px;color:var(--navy)}
+.mopen{font-size:30px;color:var(--navy);background:#FBFBF8;border:4px solid var(--navy);border-radius:999px;padding:8px 28px;text-decoration:none}
+.mbox{flex:1;position:relative;border:5px solid var(--navy);border-radius:40px;overflow:hidden;background:#FBFBF8;animation:pop .5s ease-out both}
+.mbox iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+.mload{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;color:var(--body)}
 .bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:12px;align-items:center;background:rgba(20,38,61,.85);padding:8px 14px;border-radius:999px;font:16px 'Noto Sans TC',sans-serif;color:#FBFBF8;z-index:5}
 .bar button{background:#2A4466;color:#FBFBF8;border:0;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer}
 .bar button:focus-visible{outline:2px solid #FFD25A}
@@ -505,18 +516,26 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <p class="hint">你今天就能做到哪一個？舉手告訴我！</p>
 
 </section>
+<section id="model3d" class="model">
+<div class="mhead"><div><p class="tag">動手玩</p><h2>把牙齒拆開來看看！</h2></div>
+<div class="mside"><p>用手指轉一轉，點一顆牙把它拆下來</p><a class="mopen" href="../tooth-3d/" target="_blank" rel="noopener">放大開啟 ↗</a></div></div>
+<div class="mbox" id="mbox"><div class="mload">3D 齒模載入中…</div><iframe id="m3d" title="3D 全口齒模" data-src="../tooth-3d/?embed" allow="fullscreen"></iframe></div>
+</section>
 </div>
 <div class="bar"><button id="prev" aria-label="上一頁">上一頁</button><span id="pgnum"></span><button id="next" aria-label="下一頁">下一頁</button><button id="fs">全螢幕</button></div>
 <script>
 const S=[...document.querySelectorAll('#stage>section')];let i=0;
 const stage=document.getElementById('stage'),cnt=document.getElementById('pgnum');
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`;}
-function show(n){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));S[i].querySelectorAll('.fragment').forEach(f=>f.classList.remove('visible'));void S[i].offsetWidth;S[i].classList.add('on');cnt.textContent=(i+1)+' / '+S.length;history.replaceState(null,'','#'+(i+1));}
+const mbox=document.getElementById('mbox'),m3d=document.getElementById('m3d');
+function fitModel(k){if(!mbox.offsetParent)return;const W=mbox.clientWidth,H=mbox.clientHeight;m3d.style.width=W*k+'px';m3d.style.height=H*k+'px';m3d.style.transform=`scale(${1/k})`;}
+let K=1;function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);K=k;stage.style.transform=`translate(-50%,-50%) scale(${k})`;fitModel(k);}
+function show(n){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));S[i].querySelectorAll('.fragment').forEach(f=>f.classList.remove('visible'));void S[i].offsetWidth;S[i].classList.add('on');cnt.textContent=(i+1)+' / '+S.length;if(S[i].id==='model3d'){if(!m3d.src)m3d.src=m3d.dataset.src;fitModel(K);}history.replaceState(null,'','#'+(i+1));}
 function next(){const f=S[i].querySelector('.fragment:not(.visible)');if(f){f.classList.add('visible');return;}if(i<S.length-1)show(i+1);}
 function prev(){if(i>0)show(i-1);}
 document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
 document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}});
+mbox.addEventListener('click',e=>e.stopPropagation());document.querySelector('.mopen').addEventListener('click',e=>e.stopPropagation());
 stage.addEventListener('click',e=>{(e.clientX>innerWidth/3)?next():prev();});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)d<0?next():prev();x0=null;});
