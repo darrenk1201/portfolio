@@ -161,14 +161,30 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 .hb p{font-size:44px;color:var(--navy);font-family:'Huninn','Noto Sans TC',sans-serif}
 .h2{animation-delay:.3s}.h3{animation-delay:.6s}.h4{animation-delay:.9s}
 
-/* 3D in tooth-kind slides */
-.arch.tri{width:720px;height:800px;display:flex;flex-direction:column;gap:18px}
-.seg{display:flex;gap:10px;align-self:center;background:#FBFBF8;border:4px solid var(--navy);border-radius:999px;padding:6px}
-.seg button{font:30px 'Huninn','Noto Sans TC',sans-serif;color:var(--navy);background:none;border:0;border-radius:999px;padding:8px 30px;cursor:pointer}
-.seg button.on{background:var(--navy);color:#FBFBF8}
-.tri .v2{flex:1;display:none;justify-content:center;align-items:center}
-.tri .v2 svg{height:100%;width:auto}
-.tri.flat .v2{display:flex}.tri.flat .mbox{display:none}
+/* single-tooth turntable slides */
+.solo{background:var(--light);padding:88px 112px 124px}
+.solo .sp{display:flex;gap:48px;flex:1;align-items:stretch}
+.solo .mbox{flex:0 0 800px}
+.solo .side{flex:1;display:flex;flex-direction:column;justify-content:center}
+.solo h2{font-size:96px;margin-bottom:28px}
+.like{display:flex;align-items:center;gap:28px;background:#FBFBF8;border:4px solid var(--navy);border-radius:40px;padding:22px 32px;margin-bottom:28px;animation:pop .5s .3s ease-out both}
+.like svg{width:190px;height:190px;flex:none}
+.like b{display:block;font-family:'Huninn','Noto Sans TC',sans-serif;font-weight:400;font-size:64px;line-height:1.15;color:var(--navy)}
+.like p{font-size:34px;margin-top:6px}
+.inside{font-size:32px;line-height:1.7;color:var(--navy);background:var(--mint);border-radius:28px;padding:20px 30px;animation:fadein .6s .8s both}
+.inside i{display:inline-block;width:26px;height:26px;border-radius:50%;vertical-align:-3px;margin:0 8px 0 0;border:3px solid var(--navy)}
+.inside span{white-space:nowrap;margin-right:22px}
+/* one-slide tooth intro */
+.one{padding:72px 96px 124px}
+.one-wrap{display:flex;gap:36px;flex:1;min-height:0}
+.one-text{width:800px;flex:none;display:flex;flex-direction:column;justify-content:center}
+.one .like{margin:4px 0 24px}
+.one-3d{flex:1;position:relative;display:flex;flex-direction:column;min-width:0}
+.one-3d .mbox{flex:1}
+.pos{position:absolute;top:0;right:0;width:230px;background:rgba(251,251,248,.92);border:3px solid #D9E2E8;border-radius:28px;padding:14px 14px 8px;text-align:center;animation:pop .5s .5s ease-out both}
+.pos p{font-size:26px;color:var(--navy);margin:0 0 6px}
+.pos svg{width:100%;height:auto;display:block}
+.one-3d .inside{font-size:28px;align-self:center;margin-top:6px;text-align:center}
 /* 3D model slide */
 .model{background:var(--mint);padding:56px 96px 124px}
 .model h2{font-size:72px}
@@ -327,17 +343,19 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 </div>
 
 </section>
-<section id="incisor" class="plain kind" data-transition="fade">
-<div class="split">
-<div class="split-text">
+<section id="incisor" class="plain kind one" data-transition="fade">
+<div class="one-wrap">
+<div class="one-text">
 <p class="tag" style="background:#2F6FCF">8 顆</p>
 <h2>門牙</h2>
 <p class="where">在最前面，扁扁平平的</p>
 <p class="job" style="color:#2F6FCF">負責「切斷」食物</p>
-<div class="act-row"><svg viewBox="0 0 420 190" width="420" height="190" aria-label="門牙把吐司切成兩半" xmlns="http://www.w3.org/2000/svg"><g class="a chomp"><g transform="translate(0 10) scale(1.3)"><path d="M30 10 H70 C76 10 78 16 76 24 L70 60 C66 90 58 112 50 112 C42 112 34 90 30 60 L24 24 C22 16 24 10 30 10 Z" fill="#3D7FE0" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/></g></g><g><g transform="translate(160 90) scale(1)"><path d="M0 0 H50 M36 -14 L52 0 L36 14" stroke="#1F3A5F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="a fixL"><g transform="translate(250 20) scale(1.5)"><path d="M10 45 C10 15 50 12 50 12 L50 92 H18 Z" fill="#F2C27B" stroke="#1F3A5F" stroke-width="4" stroke-linejoin="round"/><path d="M20 48 C20 28 46 24 46 24 L46 84 H25 Z" fill="#FBE3B5"/></g></g><g class="a splitR"><g transform="translate(250 20) scale(1.5)"><path d="M50 12 C50 12 90 15 90 45 L82 92 H50 Z" fill="#F2C27B" stroke="#1F3A5F" stroke-width="4" stroke-linejoin="round"/><path d="M54 24 C54 24 80 28 80 48 L75 84 H54 Z" fill="#FBE3B5"/></g></g></svg><p class="food">咬一口吐司</p></div>
+<div class="like"><svg viewBox="0 0 220 220" aria-label="鏟子"><rect x="82" y="8" width="56" height="20" rx="10" fill="#C9864A" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/><rect x="100" y="24" width="20" height="100" rx="8" fill="#C9864A" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/><path d="M56 122 H164 L154 186 Q110 214 66 186 Z" fill="#AFC3D6" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/><path d="M80 140 L86 180" stroke="#FBFBF8" stroke-width="6" stroke-linecap="round" opacity=".8"/></svg><div><b>門牙 ＝ 小鏟子</b><p>又扁又平，像鏟子一樣「喀」一聲把食物切下來。</p></div></div>
 <p class="task"><b>摸摸看：</b>用舌頭碰碰門牙，是不是平平的、像小鏟子？</p>
 </div>
-<div class="arch tri"><div class="seg"><button class="on" data-v="3">3D 模型</button><button data-v="2">平面圖</button></div><div class="mbox"><div class="mload">3D 模型載入中…</div><iframe title="3D 齒模" data-src="../tooth-3d/?embed&amp;focus=inc"></iframe></div><div class="v2"><svg viewBox="0 0 640 760" width="640" height="760" aria-label="藍色標示的是 8 顆門牙，在最前面" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect class="hot" x="-18" y="-12" width="36" height="24" rx="9" fill="#3D7FE0" stroke="#1F3A5F" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
+<div class="one-3d">
+<div class="mbox"><div class="mload">3D 牙齒載入中…</div><iframe title="門牙 3D 旋轉展示" data-src="../tooth-3d/?embed&amp;solo=inc"></iframe></div>
+<div class="pos"><p>在嘴巴的這裡</p><svg viewBox="0 0 640 760" width="640" height="760" aria-label="藍色標示的是 8 顆門牙，在最前面" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect class="hot" x="-18" y="-12" width="36" height="24" rx="9" fill="#3D7FE0" stroke="#1F3A5F" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
 <rect class="hot" x="-16" y="-12" width="32" height="24" rx="9" fill="#3D7FE0" stroke="#1F3A5F" stroke-width="3" transform="translate(249.8 75.3) rotate(163.3)"/>
 <rect x="-17" y="-17" width="34" height="34" rx="17" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(207.3 92.5) rotate(152.5)"/>
 <rect x="-18" y="-17" width="36" height="34" rx="11" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(165.7 120.0) rotate(140.6)"/>
@@ -367,9 +385,10 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <rect x="-18" y="-17" width="36" height="34" rx="11" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(506.5 607.9) rotate(-50.4)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(533.8 566.7) rotate(-62.5)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(550.7 524.8) rotate(-73.7)"/>
-<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div></div>
+<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div>
+<p class="inside">轉到背面，看看牙齒裡面：<br><span><i style="background:#FBF8F1"></i>白色盔甲</span><span><i style="background:#ECC77E"></i>黃色身體</span><span><i style="background:#D6495C"></i>紅色小房間</span></p>
 </div>
-
+</div>
 </section>
 <section id="canine" class="plain kind" data-transition="fade">
 <div class="split">
@@ -381,7 +400,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <div class="act-row"><svg viewBox="0 0 420 190" width="420" height="190" aria-label="犬齒把雞腿的肉撕開" xmlns="http://www.w3.org/2000/svg"><g class="a chomp"><g transform="translate(0 10) scale(1.3)"><path d="M50 4 C58 14 74 24 74 40 L68 64 C64 92 56 114 50 114 C44 114 36 92 32 64 L26 40 C26 24 42 14 50 4 Z" fill="#F08A24" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/></g></g><g><g transform="translate(160 90) scale(1)"><path d="M0 0 H50 M36 -14 L52 0 L36 14" stroke="#1F3A5F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><g class="a fixL"><g transform="translate(250 20) scale(1.5)"><path d="M20 60 C5 40 15 10 45 10 L55 10 L50 80 C40 82 28 75 20 60 Z" fill="#B5652A" stroke="#1F3A5F" stroke-width="4" stroke-linejoin="round"/></g></g><g class="a splitR"><g transform="translate(250 20) scale(1.5)"><path d="M55 10 C75 12 80 35 75 55 C72 68 62 78 50 80 Z" fill="#C97A3A" stroke="#1F3A5F" stroke-width="4" stroke-linejoin="round"/><rect x="62" y="70" width="12" height="30" rx="6" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="4" transform="rotate(-30 68 85)"/><circle cx="80" cy="98" r="8" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="4"/></g></g></svg><p class="food">撕開雞腿</p></div>
 <p class="task"><b>摸摸看：</b>用舌頭找找看，哪一顆牙齒最尖？</p>
 </div>
-<div class="arch tri"><div class="seg"><button class="on" data-v="3">3D 模型</button><button data-v="2">平面圖</button></div><div class="mbox"><div class="mload">3D 模型載入中…</div><iframe title="3D 齒模" data-src="../tooth-3d/?embed&amp;focus=can"></iframe></div><div class="v2"><svg viewBox="0 0 640 760" width="640" height="760" aria-label="橘色標示的是 4 顆犬齒，在門牙兩側" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect x="-18" y="-12" width="36" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
+<div class="arch"><svg viewBox="0 0 640 760" width="640" height="760" aria-label="橘色標示的是 4 顆犬齒，在門牙兩側" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect x="-18" y="-12" width="36" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
 <rect x="-16" y="-12" width="32" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(249.8 75.3) rotate(163.3)"/>
 <rect class="hot" x="-17" y="-17" width="34" height="34" rx="17" fill="#F08A24" stroke="#1F3A5F" stroke-width="3" transform="translate(207.3 92.5) rotate(152.5)"/>
 <rect x="-18" y="-17" width="36" height="34" rx="11" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(165.7 120.0) rotate(140.6)"/>
@@ -411,7 +430,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <rect x="-18" y="-17" width="36" height="34" rx="11" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(506.5 607.9) rotate(-50.4)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(533.8 566.7) rotate(-62.5)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(550.7 524.8) rotate(-73.7)"/>
-<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div></div>
+<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div>
 </div>
 
 </section>
@@ -425,7 +444,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <div class="act-row"><svg viewBox="0 0 420 190" width="420" height="190" aria-label="小臼齒把大塊的飯壓碎成小粒" xmlns="http://www.w3.org/2000/svg"><g class="a chomp"><g transform="translate(0 10) scale(1.3)"><path d="M22 30 C22 6 44 6 50 18 C56 6 78 6 78 30 L74 58 C72 90 60 112 50 112 C40 112 28 90 26 58 Z" fill="#1E9E6A" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/></g></g><g><g transform="translate(160 90) scale(1)"><path d="M0 0 H50 M36 -14 L52 0 L36 14" stroke="#1F3A5F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><g><g transform="translate(250 30) scale(1.5)"><path d="M8 50 H92 C92 78 72 94 50 94 C28 94 8 78 8 50 Z" fill="#5B8DEF" stroke="#1F3A5F" stroke-width="4" stroke-linejoin="round"/><rect x="36" y="92" width="28" height="6" rx="3" fill="#1F3A5F"/></g></g><g class="a goaway"><g transform="translate(250 30) scale(1.5)"><circle cx="30" cy="42" r="14" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="3"/><circle cx="55" cy="36" r="16" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="3"/><circle cx="75" cy="44" r="12" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="3"/></g></g><g class="a come"><g transform="translate(250 30) scale(1.5)"><ellipse cx="22" cy="46" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="34" cy="42" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="46" cy="45" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="58" cy="41" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="70" cy="46" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="80" cy="44" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="28" cy="38" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="52" cy="36" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="66" cy="38" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/><ellipse cx="40" cy="36" rx="5" ry="3.5" fill="#FBFBF8" stroke="#1F3A5F" stroke-width="2"/></g></g></svg><p class="food">把飯先壓碎</p></div>
 <p class="task"><b>摸摸看：</b>往後數一數，犬齒後面有幾顆比較圓的牙齒？</p>
 </div>
-<div class="arch tri"><div class="seg"><button class="on" data-v="3">3D 模型</button><button data-v="2">平面圖</button></div><div class="mbox"><div class="mload">3D 模型載入中…</div><iframe title="3D 齒模" data-src="../tooth-3d/?embed&amp;focus=pm"></iframe></div><div class="v2"><svg viewBox="0 0 640 760" width="640" height="760" aria-label="綠色標示的是 8 顆小臼齒，在犬齒後面" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect x="-18" y="-12" width="36" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
+<div class="arch"><svg viewBox="0 0 640 760" width="640" height="760" aria-label="綠色標示的是 8 顆小臼齒，在犬齒後面" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect x="-18" y="-12" width="36" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
 <rect x="-16" y="-12" width="32" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(249.8 75.3) rotate(163.3)"/>
 <rect x="-17" y="-17" width="34" height="34" rx="17" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(207.3 92.5) rotate(152.5)"/>
 <rect class="hot" x="-18" y="-17" width="36" height="34" rx="11" fill="#1E9E6A" stroke="#1F3A5F" stroke-width="3" transform="translate(165.7 120.0) rotate(140.6)"/>
@@ -455,7 +474,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <rect class="hot" x="-18" y="-17" width="36" height="34" rx="11" fill="#1E9E6A" stroke="#1F3A5F" stroke-width="3" transform="translate(506.5 607.9) rotate(-50.4)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(533.8 566.7) rotate(-62.5)"/>
 <rect x="-23" y="-22" width="46" height="44" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(550.7 524.8) rotate(-73.7)"/>
-<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div></div>
+<rect x="-22" y="-21" width="44" height="42" rx="13" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div>
 </div>
 
 </section>
@@ -469,7 +488,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <div class="act-row"><svg viewBox="0 0 420 190" width="420" height="190" aria-label="臼齒把食物磨成細細的泥" xmlns="http://www.w3.org/2000/svg"><g class="a chomp"><g transform="translate(0 10) scale(1.3)"><path d="M8 32 C8 8 28 6 36 16 C42 6 58 6 64 16 C72 6 92 8 92 32 L88 60 C86 82 80 110 70 110 C60 110 62 74 50 74 C38 74 40 110 30 110 C20 110 14 82 12 60 Z" fill="#8A5CF0" stroke="#1F3A5F" stroke-width="5" stroke-linejoin="round"/></g></g><g><g transform="translate(160 90) scale(1)"><path d="M0 0 H50 M36 -14 L52 0 L36 14" stroke="#1F3A5F" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g><g><g transform="translate(250 30) scale(1.5)"><path d="M8 50 H92 C92 78 72 94 50 94 C28 94 8 78 8 50 Z" fill="#5B8DEF" stroke="#1F3A5F" stroke-width="4" stroke-linejoin="round"/><rect x="36" y="92" width="28" height="6" rx="3" fill="#1F3A5F"/></g></g><g class="a goaway"><g transform="translate(250 30) scale(1.5)"><rect x="20" y="30" width="22" height="20" rx="5" fill="#F6E7B8" stroke="#1F3A5F" stroke-width="3"/><rect x="45" y="22" width="24" height="26" rx="5" fill="#F6E7B8" stroke="#1F3A5F" stroke-width="3"/><rect x="66" y="34" width="18" height="16" rx="4" fill="#F6E7B8" stroke="#1F3A5F" stroke-width="3"/></g></g><g class="a come"><g transform="translate(250 30) scale(1.5)"><path d="M14 50 C20 36 40 40 50 34 C60 40 80 36 86 50 Z" fill="#F6E7B8" stroke="#1F3A5F" stroke-width="3"/></g></g></svg><p class="food">磨成細細的泥</p></div>
 <p class="task"><b>摸摸看：</b>用舌頭摸摸最後面的牙齒，是不是又大又平？</p>
 </div>
-<div class="arch tri"><div class="seg"><button class="on" data-v="3">3D 模型</button><button data-v="2">平面圖</button></div><div class="mbox"><div class="mload">3D 模型載入中…</div><iframe title="3D 齒模" data-src="../tooth-3d/?embed&amp;focus=mol"></iframe></div><div class="v2"><svg viewBox="0 0 640 760" width="640" height="760" aria-label="紫色標示的是 12 顆臼齒，在最後面，虛線是智齒" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect x="-18" y="-12" width="36" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
+<div class="arch"><svg viewBox="0 0 640 760" width="640" height="760" aria-label="紫色標示的是 12 顆臼齒，在最後面，虛線是智齒" xmlns="http://www.w3.org/2000/svg"><text x="320" y="40" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">上排</text><rect x="-18" y="-12" width="36" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(294.9 66.3) rotate(174.1)"/>
 <rect x="-16" y="-12" width="32" height="24" rx="9" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(249.8 75.3) rotate(163.3)"/>
 <rect x="-17" y="-17" width="34" height="34" rx="17" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(207.3 92.5) rotate(152.5)"/>
 <rect x="-18" y="-17" width="36" height="34" rx="11" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(165.7 120.0) rotate(140.6)"/>
@@ -499,7 +518,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 <rect x="-18" y="-17" width="36" height="34" rx="11" fill="#D9E2E8" stroke="#AFC0CC" stroke-width="3" transform="translate(506.5 607.9) rotate(-50.4)"/>
 <rect class="hot" x="-23" y="-22" width="46" height="44" rx="13" fill="#8A5CF0" stroke="#1F3A5F" stroke-width="3" transform="translate(533.8 566.7) rotate(-62.5)"/>
 <rect class="hot" x="-23" y="-22" width="46" height="44" rx="13" fill="#8A5CF0" stroke="#1F3A5F" stroke-width="3" transform="translate(550.7 524.8) rotate(-73.7)"/>
-<rect class="hot" x="-22" y="-21" width="44" height="42" rx="13" fill="#8A5CF0" stroke="#1F3A5F" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div></div>
+<rect class="hot" x="-22" y="-21" width="44" height="42" rx="13" fill="#8A5CF0" stroke="#1F3A5F" stroke-width="3" stroke-dasharray="7 6" transform="translate(559.4 476.4) rotate(-85.9)"/><text x="320" y="745" text-anchor="middle" font-size="28" fill="#1F3A5F" font-family="Noto Sans TC, sans-serif">下排</text></svg></div>
 </div>
 
 </section>
@@ -536,7 +555,7 @@ p{font-size:40px;line-height:1.5;margin:0;color:var(--body)}
 const S=[...document.querySelectorAll('#stage>section')];let i=0;
 const stage=document.getElementById('stage'),cnt=document.getElementById('pgnum');
 function fitModel(k){S[i].querySelectorAll('.mbox').forEach(b=>{if(!b.offsetParent)return;const f=b.querySelector('iframe'),W=b.clientWidth,H=b.clientHeight;f.style.width=W*k+'px';f.style.height=H*k+'px';f.style.transform=`scale(${1/k})`;});}
-function frames(){S.forEach((sec,n)=>sec.querySelectorAll('iframe[data-src]').forEach(f=>{const want=n===i&&!sec.querySelector('.tri.flat');if(want&&!f.getAttribute('src')){const l=f.previousElementSibling;if(l)l.style.display='';f.onload=()=>{if(l)l.style.display='none';};f.setAttribute('src',f.dataset.src);}if(!want&&f.getAttribute('src'))f.removeAttribute('src');}));}
+function frames(){S.forEach((sec,n)=>sec.querySelectorAll('iframe[data-src]').forEach(f=>{const want=n===i;if(want&&!f.getAttribute('src')){const l=f.previousElementSibling;if(l)l.style.display='';f.onload=()=>{if(l)l.style.display='none';};f.setAttribute('src',f.dataset.src);}if(!want&&f.getAttribute('src'))f.removeAttribute('src');}));}
 let K=1;function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);K=k;stage.style.transform=`translate(-50%,-50%) scale(${k})`;fitModel(k);}
 function show(n){S[i].classList.remove('on');i=Math.max(0,Math.min(S.length-1,n));S[i].querySelectorAll('.fragment').forEach(f=>f.classList.remove('visible'));void S[i].offsetWidth;S[i].classList.add('on');cnt.textContent=(i+1)+' / '+S.length;frames();fitModel(K);history.replaceState(null,'','#'+(i+1));}
 function next(){const f=S[i].querySelector('.fragment:not(.visible)');if(f){f.classList.add('visible');return;}if(i<S.length-1)show(i+1);}
@@ -544,8 +563,7 @@ function prev(){if(i>0)show(i-1);}
 document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
 document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();
 addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next();}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev();}});
-document.querySelectorAll('.mbox,.mopen,.seg').forEach(el=>el.addEventListener('click',e=>e.stopPropagation()));
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{const t=b.closest('.tri');t.classList.toggle('flat',b.dataset.v==='2');t.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on',x===b));frames();fitModel(K);}));
+document.querySelectorAll('.mbox,.mopen').forEach(el=>el.addEventListener('click',e=>e.stopPropagation()));
 stage.addEventListener('click',e=>{(e.clientX>innerWidth/3)?next():prev();});
 let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)d<0?next():prev();x0=null;});

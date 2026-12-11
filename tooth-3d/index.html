@@ -207,7 +207,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--acc)}
 <script>
 {
 const $=s=>document.querySelector(s);
-const QS=new URLSearchParams(location.search),EMB=QS.has('embed'),FOCUS=QS.get('focus'),FTOOTH=+QS.get('tooth')||0;
+const QS=new URLSearchParams(location.search),EMB=QS.has('embed'),FOCUS=QS.get('focus'),FTOOTH=+QS.get('tooth')||0,SOLO=({inc:11,can:13,pm:14,mol:36})[QS.get('solo')]||0;
 const FCOL={inc:'#3D7FE0',can:'#F08A24',pm:'#1E9E6A',mol:'#8A5CF0'};
 const LY=[
  {k:'enamel',n:'琺瑯質',kd:'牙齒的盔甲',c:'#f4eedf',d:'牙冠最外層，人體最硬的組織（約 96% 礦物質）。沒有神經、無法再生，咬合面最厚約 2–2.5 mm。'},
@@ -566,10 +566,18 @@ if(FCOL[FOCUS]){
  ctr.target.copy(c);cam.position.copy(c).addScaledVector(dir,D);ctr.minDistance=30;archCo();
 }
 if(FTOOTH&&byFdi(FTOOTH)){select(teeth.indexOf(byFdi(FTOOTH)));$('#pull').click();}
+let hold=0;
+if(SOLO){
+ const o=byFdi(SOLO);cur=o;buildDetail(o);clearCo();arch.visible=false;det.visible=true;
+ det.position.y=-(o.top+o.bot)/2;ctr.autoRotate=false;ctr.target.set(0,0,0);ctr.minDistance=8;ctr.maxDistance=120;
+ const H=o.top-o.bot,asp=stage.clientWidth/Math.max(1,stage.clientHeight);cam.position.set(0,H*.06,H*2.05*(asp<.9?.9/asp:1));
+ R.domElement.addEventListener('pointerdown',()=>{hold=performance.now()+2500;});
+}
 /* ---------- loop ---------- */
 (function loop(){
  requestAnimationFrame(loop);
  if(tw){tw.t=Math.min(1,tw.t+.035);const k=1-Math.pow(1-tw.t,3);cam.position.lerpVectors(tw.fp,tw.tp,k);ctr.target.lerpVectors(tw.ft,tw.tt,k);if(tw.t>=1)tw=null;}
+ if(SOLO){if(performance.now()>hold)det.rotation.y+=.011;const r=det.rotation.y;plane.normal.set(Math.sin(r),0,Math.cos(r));plane.constant=0;}
  ctr.update();
  key.position.copy(cam.position).applyAxisAngle(new T.Vector3(0,1,0),.6).add(new T.Vector3(0,60,0));
  rim.position.copy(cam.position).multiplyScalar(-1).add(new T.Vector3(0,70,0));
