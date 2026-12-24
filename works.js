@@ -1,5 +1,5 @@
 // IG 帳號，不含 @。空白就不顯示連結。
-const IG = 'soholun.51276';
+const IG = '';
 
 // 作品資料。新增作品：在陣列加一筆，圖片放進 img 資料夾。
 // cover：首頁用的圖 [檔名, 寬, 高]。images：內頁的圖。layout："grid" 讓直式小圖並排，"tall" 給單張直式作品。
