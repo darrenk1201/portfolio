@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>複合型教育空間經營提案</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@700&display=swap">
+<style>* { margin:0; box-sizing:border-box; }
+html,body { background:#1E1610; }
+body { font:32px/1.2 'Noto Sans TC', sans-serif; }
+.stage { width:100%; display:flex; flex-direction:column; align-items:center; gap:24px; padding:24px 0; }
+.frame { position:relative; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,.35); }
+.frame > section { width:1920px; height:1080px; overflow:hidden; position:absolute; left:0; top:0; transform-origin:0 0; isolation:isolate; }
+aside { display:none !important; }
+h1 { font-size:96px; } h2 { font-size:64px; } h3 { font-size:44px; }
+p, li, h1, h2, h3, td, th { overflow-wrap:break-word; text-wrap:pretty; }
+x-shape { display:block; }
+x-shape[kind="diamond"] { clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); }
+
+section { padding:128px; background:#ECE4D4; color:#3B2A1A; font-family:'Noto Sans TC', Arial, sans-serif; display:flex; flex-direction:column; gap:32px; }
+.alt { background:#F4EEE3; }
+.with-source { padding:128px 128px 160px; }
+.source { position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#6E5E4E; margin:0; }
+
+.eyebrow { display:flex; flex-direction:row; align-items:center; gap:20px; }
+.eyebrow .bar { width:64px; height:3px; background:#7A5530; }
+.eyebrow .label { font-size:24px; font-weight:700; letter-spacing:4px; color:#7A5530; margin:0; }
+.title { font-family:'Noto Serif TC', Georgia, serif; font-size:64px; font-weight:700; line-height:1.2; color:#4A3220; margin:0; }
+.lead { font-size:28px; line-height:1.6; color:#4A3B2E; margin:0; }
+.callout { font-family:'Noto Serif TC', Georgia, serif; font-size:34px; font-weight:700; line-height:1.45; color:#4A3220; border-left:6px solid #8A6236; padding-left:28px; margin:0; }
+
+.cover { background:#3A2A1C; justify-content:center; gap:28px; }
+.cover .eyebrow .bar { background:#E2C08A; }
+.cover .eyebrow .label { color:#E2C08A; }
+.cover .hero { font-family:'Noto Serif TC', Georgia, serif; font-size:144px; font-weight:700; line-height:1.1; color:#F4EADB; margin:0; }
+.cover .tagline-big { font-family:'Noto Serif TC', Georgia, serif; font-style:italic; font-size:52px; line-height:1.3; color:#E2C08A; margin:0; }
+.cover .meta { font-size:28px; color:#CDBFA8; margin:32px 0 0 0; }
+
+.dark { background:#3A2A1C; }
+.dark .title { color:#F4EADB; }
+.dark .lead { color:#D9CCB6; }
+.dark .eyebrow .bar { background:#E2C08A; }
+.dark .eyebrow .label { color:#E2C08A; }
+
+.cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; }
+.cards.two { grid-template-columns:repeat(2, 1fr); }
+.cards.four { grid-template-columns:repeat(4, 1fr); gap:24px; }
+.card { background:#F8F3EA; border-top:6px solid #6B4A2C; padding:28px; display:flex; flex-direction:column; gap:10px; }
+.alt .card { background:#ECE4D4; }
+.card h3 { font-family:'Noto Serif TC', Georgia, serif; font-size:36px; font-weight:700; line-height:1.25; color:#4A3220; margin:0 0 4px 0; }
+.cards.four .card h3 { font-size:32px; }
+.card .k { font-size:24px; font-weight:700; color:#7A5530; margin:6px 0 0 0; }
+.card .d { font-size:24px; line-height:1.5; color:#4A3B2E; margin:0; }
+.card .quote { font-family:'Noto Serif TC', Georgia, serif; font-style:italic; font-size:26px; line-height:1.4; color:#6B4A2C; margin:0; }
+
+.bigstats { display:grid; grid-template-columns:repeat(3, 1fr); gap:40px; }
+.bigstat { border-left:3px solid #C9B99C; padding-left:28px; }
+.bigstat .num { font-family:'Noto Serif TC', Georgia, serif; font-size:88px; font-weight:700; line-height:1.1; color:#6B4A2C; margin:0; }
+.bigstat .lbl { font-size:26px; line-height:1.45; color:#4A3B2E; margin:6px 0 0 0; }
+
+.day { display:grid; grid-template-columns:repeat(6, 1fr); gap:16px; }
+.moment { border-top:6px solid #C9B99C; padding:20px 16px; display:flex; flex-direction:column; gap:8px; }
+.moment.turn { border-top-color:#6B4A2C; background:#E9D9BC; }
+.moment .time { font-family:'Noto Serif TC', Georgia, serif; font-size:44px; font-weight:700; color:#4A3220; margin:0; }
+.moment .who { font-size:24px; font-weight:700; color:#7A5530; margin:0; }
+.moment .what { font-size:24px; line-height:1.5; color:#4A3B2E; margin:0; }
+.moment .flag { font-size:24px; font-weight:700; color:#3A2A1C; margin:4px 0 0 0; }
+
+.row { display:flex; flex-direction:row; gap:64px; align-items:center; }
+.side { flex:1; display:flex; flex-direction:column; gap:20px; }
+.dark .point { font-size:26px; line-height:1.5; color:#E9DCC4; margin:0; border-left:4px solid #E2C08A; padding-left:20px; }
+.dark .point b { color:#F4EADB; }
+
+.plan { width:400px; height:610px; border-radius:24px; overflow:hidden; flex:none; background:#3A2A1C; }
+.plan svg { width:400px; height:610px; }
+.zones { flex:1; display:grid; grid-template-columns:repeat(2, 1fr); gap:24px; }
+
+.kpi { width:100%; border-collapse:collapse; }
+.kpi th { font-size:24px; font-weight:700; text-align:left; color:#F4EADB; background:#4A3220; padding:16px 20px; }
+.kpi td { font-size:24px; line-height:1.4; color:#4A3B2E; padding:16px 20px; border-bottom:2px solid #D3C3A6; }
+.note { font-size:24px; color:#6E5E4E; margin:0; }
+
+.phases { display:flex; flex-direction:row; align-items:stretch; }
+.phases .card { flex:1; }
+.phases .card.now { background:#3A2A1C; border-top-color:#E2C08A; }
+.phases .card.now h3 { color:#F4EADB; }
+.phases .card.now .k { color:#E2C08A; }
+.phases .card.now .d { color:#E9DCC4; }
+.gate { width:170px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; }
+.gate .rule { font-size:24px; line-height:1.3; text-align:center; font-weight:700; color:#4A3220; margin:0; }
+
+.split { padding:128px 128px 160px; flex-direction:row; gap:96px; align-items:stretch; }
+.visual { width:520px; height:792px; border-radius:28px; overflow:hidden; position:relative; flex:none; background:#2A1E14; }
+.visual svg { width:520px; height:792px; }
+.copy { flex:1; display:flex; flex-direction:column; justify-content:center; gap:24px; }
+.copy h1 { font-family:'Noto Serif TC', Georgia, serif; font-size:104px; font-weight:700; line-height:1.1; color:#4A3220; margin:0; }
+.copy .tagline { font-family:'Noto Serif TC', Georgia, serif; font-style:italic; font-size:40px; line-height:1.3; color:#8A6236; margin:0; }
+.copy .body { font-size:26px; line-height:1.7; color:#4A3B2E; margin:0; }
+.tags { display:flex; flex-direction:row; flex-wrap:wrap; gap:16px; }
+.tags .tag { font-size:24px; font-weight:700; letter-spacing:2px; color:#4A3220; border:2px solid #7A5530; border-radius:999px; padding:10px 28px; margin:0; }
+.stats { display:flex; flex-direction:row; }
+.stats .stat { flex:1; border-left:2px solid #C9B99C; padding-left:24px; }
+.stats .num { font-family:'Noto Serif TC', Georgia, serif; font-size:48px; font-weight:700; line-height:1.15; color:#6B4A2C; margin:0; }
+.stats .lbl { font-size:24px; line-height:1.35; color:#5E4E40; margin:0; }
+.road { display:flex; flex-direction:row; gap:12px; }
+.road .leg { flex:1; border-top:6px solid #D3C3A6; padding-top:12px; }
+.road .leg.now { border-top-color:#6B4A2C; }
+.road .when { font-size:24px; font-weight:700; color:#4A3220; margin:0; }
+.road .what { font-size:24px; color:#5E4E40; margin:0; }
+
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:64px; }
+.duo .col { display:flex; flex-direction:column; gap:20px; }
+.colhead { font-family:'Noto Serif TC', Georgia, serif; font-size:36px; font-weight:700; color:#4A3220; margin:0; }
+.issue { border-left:4px solid #8A6236; padding:4px 0 4px 20px; }
+.issue .k { font-size:28px; font-weight:700; color:#4A3220; margin:0; }
+.issue .d { font-size:24px; line-height:1.5; color:#4A3B2E; margin:4px 0 0 0; }
+.mstat { border-left:4px solid #C9B99C; padding:4px 0 4px 20px; }
+.mstat .num { font-family:'Noto Serif TC', Georgia, serif; font-size:64px; font-weight:700; line-height:1.1; color:#6B4A2C; margin:0; }
+.mstat .lbl { font-size:24px; line-height:1.45; color:#4A3B2E; margin:2px 0 0 0; }
+
+.tl { flex:1; display:flex; flex-direction:column; gap:10px; }
+.tl .r { display:flex; flex-direction:row; align-items:baseline; gap:20px; padding:10px 16px; }
+.tl .r.turn { background:#4F3A27; border-left:4px solid #E2C08A; }
+.tl .t { width:100px; flex:none; font-family:'Noto Serif TC', Georgia, serif; font-size:32px; font-weight:700; color:#E2C08A; margin:0; }
+.tl .x { flex:1; font-size:24px; line-height:1.45; color:#E9DCC4; margin:0; }
+.tl .x b { color:#F4EADB; }
+
+.phases.slim .card { padding:20px 24px; }
+.phases.slim .card h3 { font-size:30px; }
+.phases.slim .gate { width:150px; }
+
+.vs { width:100%; border-collapse:collapse; }
+.vs th { font-size:28px; font-weight:700; text-align:left; color:#4A3220; padding:18px 24px; border-bottom:3px solid #4A3220; }
+.vs th.us { background:#3A2A1C; color:#F4EADB; }
+.vs td { font-size:26px; line-height:1.4; color:#4A3B2E; padding:18px 24px; border-bottom:2px solid #D3C3A6; }
+.vs td.dim { font-weight:700; color:#7A5530; width:200px; }
+.vs td.us { background:#E9D9BC; font-weight:700; color:#3A2A1C; }
+
+.gloss { font-size:24px; line-height:1.5; color:#6E5E4E; margin:0; }
+</style></head><body><div class="stage">
+<div class="frame"><section id="cover" class="cover" style="background:#3A2A1C">
+<div class="eyebrow"><div class="bar"></div><p class="label">專案提案｜複合型教育空間</p></div>
+<h1 class="hero">社區學習基地</h1>
+<p class="tagline-big">自習、上課、開課，學習的第二個家。</p>
+<p class="meta">以自習會員為核心的社群經營計畫｜提案人：Darren｜2026 年 11 月</p>
+<aside>各位好，今天要提的是一個複合型教育空間的經營計畫，我替它取名「社區學習基地」。
+
+開始前先問大家一個問題：期末考的時候，你們都去哪裡讀書？圖書館、咖啡廳，還是在家？（可以請台下舉手或回答）
+
+剛剛大家的答案，其實就是這個專案要解決的問題：想找一個能長時間專心讀書、又不會被趕的地方，其實不容易。
+
+接下來大約十分鐘，我會依序講：為什麼要做、這個空間怎麼運作、怎麼經營社群和做行銷，最後是怎麼知道它有沒有成功。</aside>
+</section>
+</div>
+<div class="frame"><section id="situation" class="with-source" style="background:#ECE4D4">
+<div class="eyebrow"><div class="bar"></div><p class="label">01｜現況與機會</p></div>
+<h2 class="title">需求一直都在，但空間還沒被用滿</h2>
+<div class="duo">
+<div class="col">
+<p class="colhead">現況問題</p>
+<div class="issue"><p class="k">時段閒置</p><p class="d">白天空著、晚上擠滿，房租照付，每坪賺的錢（坪效）被拉低</p></div>
+<div class="issue"><p class="k">業務各自為政</p><p class="d">課程、自習、場租各自招客，每位客人都要重新花錢取得</p></div>
+<div class="issue"><p class="k">客人不回流</p><p class="d">沒有會員資料與跟進，收入只能等招生季</p></div>
+</div>
+<div class="col">
+<p class="colhead">市場機會</p>
+<div class="mstat"><p class="num">7.12%</p><p class="lbl">全球課輔市場每年平均成長率（CAGR，2026–2034）</p></div>
+<div class="mstat"><p class="num">35.5%</p><p class="lbl">亞太區市占，全球最大的區域市場</p></div>
+<div class="mstat"><p class="num">搜尋優先</p><p class="lbl">家長選班的第一步是 Google 搜尋與評價</p></div>
+</div>
+</div>
+<p class="callout">解法不是加碼曝光，而是透過時段切換把空間用滿、透過社群經營把客人留下來。</p>
+<p class="source">資料來源：IMARC 課輔市場報告（2026）、鉅亨網</p>
+<aside>先看現況。左邊三個問題：時段閒置、業務各自為政、客人不回流。這是我對多數複合型空間的觀察假設，接手後第一個月會用實際數據確認。
+
+右邊是市場機會。全球課輔市場每年成長約 7%，亞太區是最大的市場。更重要的是第三點：家長選班的第一步已經變成上網搜尋、看評價。
+
+所以結論是最下面這句：問題不在曝光不足，而在空間沒被用滿、客人沒有留下來。很多人生意不好，第一反應是多下廣告；但客人來了留不住，廣告費只是一直重買同一批流量。
+
+【補充】坪效是每坪創造的營收。複合空間的特別之處，是可以把時間也切開來賣，所以我用「時段坪效」來看：同一坪地，白天、傍晚、晚上各賺一次。
+
+【補充】搜尋優先對新進者是好消息：傳單和布條比的是預算，搜尋和評價比的是經營，新品牌一樣有機會排到前面。
+
+【可能被問】為什麼市場數據是全球的？台灣沒有公開的教育空間細分數據，所以先用全球和亞太趨勢看方向，接手後用自己的營運數據補上。</aside>
+</section>
+</div>
+<div class="frame"><section id="dayflywheel" class="dark" style="background:#3A2A1C">
+<div class="eyebrow"><div class="bar"></div><p class="label">02｜核心概念</p></div>
+<h2 class="title">這個空間的一天，就是社群飛輪在轉</h2>
+<div class="row">
+<svg aria-label="社群飛輪：會員增加、社群熱絡、講師進駐、新學員流入，再回到會員增加" viewBox="0 0 700 640" width="560" height="512" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="fw2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E2C08A"/></marker></defs>
+<circle cx="350" cy="320" r="230" fill="none" stroke="#5A4430" stroke-width="2" stroke-dasharray="6 8"/>
+<g fill="none" stroke="#E2C08A" stroke-width="5" stroke-linecap="round">
+<path d="M498 144 A230 230 0 0 1 558 223" marker-end="url(#fw2-arrow)"/>
+<path d="M558 417 A230 230 0 0 1 498 496" marker-end="url(#fw2-arrow)"/>
+<path d="M202 496 A230 230 0 0 1 142 417" marker-end="url(#fw2-arrow)"/>
+<path d="M142 223 A230 230 0 0 1 202 144" marker-end="url(#fw2-arrow)"/>
+</g>
+<g font-family="Noto Sans TC, sans-serif" text-anchor="middle">
+<rect x="235" y="44" width="230" height="92" rx="14" fill="#F4EADB"/>
+<text x="350" y="82" font-size="30" font-weight="700" fill="#3A2A1C">會員增加</text>
+<text x="350" y="118" font-size="26" fill="#6B4A2C">穩定訂閱收入</text>
+<rect x="465" y="274" width="230" height="92" rx="14" fill="#F4EADB"/>
+<text x="580" y="312" font-size="30" font-weight="700" fill="#3A2A1C">社群熱絡</text>
+<text x="580" y="348" font-size="26" fill="#6B4A2C">活動與口碑</text>
+<rect x="235" y="504" width="230" height="92" rx="14" fill="#F4EADB"/>
+<text x="350" y="542" font-size="30" font-weight="700" fill="#3A2A1C">講師進駐</text>
+<text x="350" y="578" font-size="26" fill="#6B4A2C">場租與新課程</text>
+<rect x="5" y="274" width="230" height="92" rx="14" fill="#F4EADB"/>
+<text x="120" y="312" font-size="30" font-weight="700" fill="#3A2A1C">新學員流入</text>
+<text x="120" y="348" font-size="26" fill="#6B4A2C">轉成自習會員</text>
+<text x="350" y="318" font-size="46" font-weight="700" fill="#E2C08A" font-family="Noto Serif TC, serif">社群飛輪</text>
+<text x="350" y="362" font-size="28" fill="#D9CCB6">越轉越快</text>
+</g>
+</svg>
+<div class="tl">
+<div class="r"><p class="t">09:00</p><p class="x"><b>小陳｜固定座位會員</b>：刷卡進場，坐回他的座位準備高考</p></div>
+<div class="r"><p class="t">10:00</p><p class="x"><b>王老師｜場租講師</b>：租下教室，帶 12 位學員上課</p></div>
+<div class="r turn"><p class="t">14:00</p><p class="x"><b>兩位學員</b>：用講師送的體驗券留下來自習（場租 → 自習）</p></div>
+<div class="r"><p class="t">17:30</p><p class="x"><b>林媽媽｜課程家長</b>：在 LINE 收到孩子的學習週報</p></div>
+<div class="r"><p class="t">19:00</p><p class="x"><b>自習尖峰</b>：空間主持人巡場，和會員打招呼</p></div>
+<div class="r turn"><p class="t">21:00</p><p class="x"><b>小陳</b>：聽完小講座，報名下一季課程（自習 → 課程）</p></div>
+</div>
+</div>
+<aside>這頁是整份提案的核心：社群飛輪。
+
+先看右邊的一天。早上九點，準備高考的小陳刷卡進來，坐回固定座位。十點，王老師租教室上課。下午兩點，王老師的兩位學員拿著體驗券留下來自習，場租客變成了自習客。傍晚，林媽媽收到孩子的學習週報。晚上九點，小陳聽完空間主持人辦的小講座，順手報名下一季課程，自習客變成了課程學生。深色的兩格，就是飛輪在轉的時刻。
+
+左邊把它抽象化：會員增加，社群就熱絡；社群熱絡，講師願意來開課；講師帶來新學員；新學員又變成會員。
+
+【補充：背後的邏輯】
+一、正向循環：管理學叫「增強迴路」。每一環的產出就是下一環的投入，所以不用每次都從零開始找客人。飛輪這個詞來自 Jim Collins，重點是沒有單一的大動作，靠每一環持續推。
+二、人的密度：空間人越多，讀書氛圍越好，越吸引人來；講師也願意在有人氣的地方開課。有點像網路效應，用的人越多，對每個人越有價值。
+三、轉換成本：會員在這裡有固定座位、讀書夥伴、目標牆上的紀錄。換一家自習室，要放棄的不只是座位，而是關係，所以不容易流失。
+四、越轉越省力：第一圈要靠我們自己推，例如辦活動、發體驗券；之後口碑和講師會自己帶人進來，每位新客人的取得成本會下降。
+
+【推力：讓飛輪轉更快】
+空間主持人：不是櫃台收銀，而是負責串連人，記得會員的名字、介紹會員認識講師。
+社群儀式：目標牆、讀書會，讓人彼此認識。
+組合方案：課程學生享自習折扣、講師帶學員換場租折扣，讓客人有理由跨到另一個服務。
+數據：LINE 分眾標籤，知道誰在準備什麼考試，訊息才發得準。
+
+【阻力：讓飛輪變慢的摩擦】
+冷啟動：一開始人少、看起來冷清，反而嚇跑人。對策是先辦讀書會和限量早鳥，讓空間「看起來有人」。
+客群干擾：國中小學生和考公職的成人同時段會互相干擾。對策是分區動線，課程時段自習區限高中以上。
+季節性流失：考完試就離開。對策是季票和上榜牆，讓考上的人變成推薦者。
+內部競爭：場租講師的課和自有課程搶學生。對策是場租優先收互補類別，例如成人進修、才藝。
+人員依賴：主持人離職，關係就斷。對策是把活動和客服流程寫成 SOP，LINE 帳號由公司持有。
+
+【可能被問】為什麼從會員開始推，不是課程？會員一週可能來五天，課程學生一週一兩次、場租客一個月幾次，建立關係最快的是會員。</aside>
+</section>
+</div>
+<div class="frame"><section id="product" class="alt" style="background:#F4EEE3">
+<div class="eyebrow"><div class="bar"></div><p class="label">03｜產品拆解</p></div>
+<h2 class="title">這個空間是怎麼做出來的</h2>
+<p class="lead">像拆解一款產品：四個元件各自透過不同方法，組成一個會自己轉的飛輪。</p>
+<div class="cards four">
+<div class="card"><h3>空間｜硬體</h3><p class="k">透過</p><p class="d">分區配置（自習區、教室、交流區）與隔音動線</p><p class="k">做到</p><p class="d">三種客群同時使用，互不干擾</p></div>
+<div class="card"><h3>系統｜工具</h3><p class="k">透過</p><p class="d">線上預約、會員刷卡、LINE 官方帳號分眾標籤</p><p class="k">做到</p><p class="d">知道誰來、來幾次、需要什麼</p></div>
+<div class="card"><h3>人｜營運</h3><p class="k">透過</p><p class="d">空間主持人與社群大使，負責串連人</p><p class="k">做到</p><p class="d">會員彼此認識，有歸屬感</p></div>
+<div class="card"><h3>內容｜行銷</h3><p class="k">透過</p><p class="d">會員故事、上榜牆、學習週報</p><p class="k">做到</p><p class="d">讓外面的人看見成果，願意走進來</p></div>
+</div>
+<p class="callout">少了任何一個元件，飛輪都轉不起來：有空間沒有人，就只是自習室；有人沒有系統，就記不住客人。</p>
+<aside>前一頁講了飛輪的概念，這頁像介紹一款產品一樣，把它拆開來看是怎麼做出來的。
+
+第一個元件是空間，也就是硬體：透過分區配置和隔音動線，讓自習的人、上課的學生、租場地的講師可以同時使用，彼此不干擾。
+
+第二個是系統，也就是工具：透過線上預約、會員刷卡和 LINE 官方帳號的分眾標籤，我們會知道誰來了、來幾次、在準備什麼考試。
+
+第三個是人：透過空間主持人和社群大使，把人串起來，讓會員彼此認識。
+
+第四個是內容：透過會員故事、上榜牆和學習週報，讓外面的人看到成果，願意走進來。
+
+最下面這句是重點：四個元件缺一不可。
+
+【補充】為什麼用產品的角度講？因為空間生意很容易只被看成「租場地」。拆成元件之後，每個元件都可以獨立優化、獨立衡量：空間看利用率，系統看資料完整度，人看社群參與率，內容看詢問和評價數。
+
+【補充】這四個元件也是未來開第二據點時要複製的東西。空間可以租、系統可以沿用，真正難複製的是「人」和「內容」，這也是我們的護城河。
+
+【可能被問】系統要花多少錢？預約、刷卡和 LINE 官方帳號都有現成的訂閱型工具，不用自己開發，初期以月費為主。</aside>
+</section>
+</div>
+<div class="frame"><section id="vscafe" style="background:#ECE4D4">
+<div class="eyebrow"><div class="bar"></div><p class="label">04｜差異化</p></div>
+<h2 class="title">跟咖啡廳很像？生意邏輯剛好相反</h2>
+<table class="vs">
+<tr><th></th><th>咖啡廳</th><th class="us">社區學習基地</th></tr>
+<tr><td class="dim">賣什麼</td><td>飲料和餐點，座位是附帶的</td><td class="us">讀得下去的時間，加上課程與社群</td></tr>
+<tr><td class="dim">怎麼賺錢</td><td>單次消費，希望翻桌</td><td class="us">月票訂閱，希望你常來、待久</td></tr>
+<tr><td class="dim">環境</td><td>音樂、聊天聲，難以預期</td><td class="us">保證安靜、固定座位、為長時間讀書設計</td></tr>
+<tr><td class="dim">人</td><td>陌生人，各坐各的</td><td class="us">空間主持人、讀書夥伴、講師</td></tr>
+<tr><td class="dim">關係</td><td>不知道你是誰</td><td class="us">知道你在準備什麼，推薦對的講座</td></tr>
+</table>
+<p class="callout">我們不跟咖啡廳搶飲料：與附近咖啡廳合作，會員憑卡享折扣，把競爭對手變成夥伴。</p>
+<aside>這頁回答一個常見問題：這不就跟咖啡廳很像嗎？咖啡廳還可以吃東西喝飲料。
+
+咖啡廳確實是我們的競爭對手之一，但兩者的生意邏輯剛好相反。咖啡廳靠翻桌賺錢，客人坐越久它越虧，所以常有限時和低消；我們靠訂閱制賺錢，客人來得越常、待得越久，關係越穩固。而且咖啡廳只能提供座位，我們還提供固定位子、安靜的環境、讀書夥伴、講座和課程。
+
+至於吃東西，我們不跟咖啡廳搶：交流區可以自帶輕食，自習區只喝水維持安靜，另外跟附近咖啡廳合作，會員憑卡打折，咖啡廳多了穩定客源，我們也不用自己做餐飲。
+
+【補充】輕度使用者確實會選咖啡廳。晚上只讀兩三小時的人，一般設備就夠了；但一天讀八小時的備考族，會在意桌面大小、光線和插座。所以我們的核心客群是長時間、高頻率的備考族，不跟咖啡廳搶偶爾讀一下的人。
+
+【補充】大品牌也可能進場，例如中國已有麥當勞做自習室，價格和店數都很有優勢。這也是為什麼我們的護城河是社群和課程，而不是座位本身：座位可以被複製，人際關係很難。
+
+【補充】交流區可以放販賣機或簡單茶水吧，當作附加收入，但不是主要獲利來源。</aside>
+</section>
+</div>
+<div class="frame"><section id="community" class="alt" style="background:#F4EEE3">
+<div class="eyebrow"><div class="bar"></div><p class="label">05｜社群經營</p></div>
+<h2 class="title">讓會員從「來讀書」變成「屬於這裡」</h2>
+<p class="lead">透過會員分級給人往上走的理由，透過固定儀式讓人彼此認識。</p>
+<div class="cards four">
+<div class="card"><h3>日票訪客</h3><p class="d">先體驗空間與讀書氛圍</p><p class="k">升級誘因</p><p class="d">首月月票折扣</p></div>
+<div class="card"><h3>月票會員</h3><p class="d">固定來讀書的人</p><p class="k">升級誘因</p><p class="d">續滿 3 個月送專屬置物櫃</p></div>
+<div class="card"><h3>固定座位會員</h3><p class="d">有自己的位置，歸屬感最強</p><p class="k">升級誘因</p><p class="d">講座與課程優先報名</p></div>
+<div class="card"><h3>社群大使</h3><p class="d">帶讀書會、分享上榜經驗</p><p class="k">回饋</p><p class="d">免費月票＋開課機會</p></div>
+</div>
+<div class="cards">
+<div class="card"><h3>每週目標牆</h3><p class="d">週一寫下本週目標，週五一起回顧，讓讀書變成有人陪的事</p></div>
+<div class="card"><h3>月底讀書會</h3><p class="d">會員分享讀書法，講師帶 30 分鐘小講座，認識彼此</p></div>
+<div class="card"><h3>上榜牆</h3><p class="d">考上的會員留下照片和一句話，成為最有說服力的招生素材</p></div>
+</div>
+<aside>飛輪要轉，靠的是社群。這頁講怎麼讓會員從「來讀書」變成「屬於這裡」。
+
+上排是會員分級：日票訪客、月票會員、固定座位會員、社群大使。每一級都有往上走的理由，像咖啡店的集點升級。最高一級的社群大使，會幫我們帶讀書會、分享上榜經驗，是最有說服力的推廣夥伴。
+
+下排是三個社群儀式：每週目標牆、月底讀書會、上榜牆。共同點是固定、簡單、成本低。
+
+【補充】為什麼要分級？心理學有「承諾一致」原則：人做了小承諾，例如買了月票，就比較願意做更大的承諾，例如續約、買季票。分級就是把大承諾拆成小步驟。
+
+【補充】為什麼儀式要「固定」？固定的時間點讓人形成習慣。每週一寫目標，會員會把來這裡讀書排進生活節奏。
+
+【補充】上榜牆一石二鳥：對會員是榮譽感，對外是最真實的行銷素材。家長和考生最相信的，是跟自己很像的人的成功故事。
+
+【可能被問】分級折扣會不會讓營收變少？升級誘因大多不是降價，而是置物櫃、優先報名這類邊際成本很低的權益。</aside>
+</section>
+</div>
+<div class="frame"><section id="personas" style="background:#ECE4D4">
+<div class="eyebrow"><div class="bar"></div><p class="label">06｜目標客群</p></div>
+<h2 class="title">一個核心客群，兩個延伸客群</h2>
+<p class="lead">透過「三種人講三種話」，做到訊息精準、轉換率更高。</p>
+<div class="cards">
+<div class="card"><h3>核心：自習會員</h3><p class="d">例如小陳，28 歲上班族，下班後準備高考</p><p class="k">他在意</p><p class="d">安靜、固定座位、讀得下去的氛圍</p><p class="k">我們提供</p><p class="d">固定座位月票、讀書夥伴、考前講座</p><p class="quote">「你的第二個書房，座位永遠留給你。」</p></div>
+<div class="card"><h3>延伸：課程家長</h3><p class="d">例如林媽媽，孩子國二，數學跟不上</p><p class="k">她在意</p><p class="d">看得到進步、安全、接送方便</p><p class="k">我們提供</p><p class="d">每週學習週報，課後可留在自習區</p><p class="quote">「每週都看得到孩子的進步。」</p></div>
+<div class="card"><h3>延伸：場租講師</h3><p class="d">例如王老師，資料分析講師，想開實體小班</p><p class="k">他在意</p><p class="d">好預約、設備齊、有人幫忙招生</p><p class="k">我們提供</p><p class="d">線上預約、社群曝光、帶學員換折扣</p><p class="quote">「你專心教，學生我們一起找。」</p></div>
+</div>
+<aside>這頁是我們要服務的人。核心客群是自習會員，兩個延伸客群是課程家長和場租講師。
+
+每張卡片都有一個人物例子。小陳是下班後準備高考的上班族，要的是安靜和固定座位；林媽媽的孩子國二數學跟不上，她要看得到進步；王老師是資料分析講師，想開實體小班，最需要有人幫忙招生。
+
+最下面那句是對外的一句話文案。重點是：三種人要講三種話，對家長不講場租，對講師不講座位。
+
+【補充】這在行銷上叫 Persona，人物誌。卡片上的人物是示意，接手後我會實際訪談約 10 位客人，用真實需求修正這三張卡。
+
+【補充】為什麼家長是「延伸」不是核心？家長是付費者，但不是天天來的人；會員才是讓空間每天有人氣的主力。
+
+【補充】講師其實也是我們的通路：一位講師帶 12 位學員，等於一次帶進 12 個潛在會員。</aside>
+</section>
+</div>
+<div class="frame"><section id="journey" class="alt" style="background:#F4EEE3">
+<div class="eyebrow"><div class="bar"></div><p class="label">07｜行銷策略</p></div>
+<h2 class="title">三步行銷：找得到、信得過、留下來</h2>
+<p class="lead">先用 Google 在地搜尋和評價經營讓人「找得到」，再用會員故事、上榜牆和學習成果讓人「信得過」，最後用 LINE 分眾、會員分級和跨業務組合方案把人「留下來」。</p>
+<div class="cards">
+<div class="card"><h3>1　找得到</h3><p class="k">做到</p><p class="d">有需求的人一搜尋就看到我們</p><p class="k">透過</p><p class="d">Google 商家經營三組關鍵字：自習室、補習班、教室出租</p><p class="d">IG、Threads 經營「讀書日常」</p><p class="d">與附近學校、社團合作</p><p class="k">衡量</p><p class="d">搜尋曝光、商家點擊數</p></div>
+<div class="card"><h3>2　信得過</h3><p class="k">做到</p><p class="d">讓人願意走進來體驗一次</p><p class="k">透過</p><p class="d">真實會員故事與上榜牆</p><p class="d">課程用學習曲線呈現進步</p><p class="d">場租頁放實拍照、設備清單、線上預約</p><p class="k">衡量</p><p class="d">體驗預約數、評價星等</p></div>
+<div class="card"><h3>3　留下來</h3><p class="k">做到</p><p class="d">常客變成另一種客人</p><p class="k">透過</p><p class="d">LINE 分眾標籤，訊息只發給對的人</p><p class="d">會員分級與升級誘因</p><p class="d">跨業務組合方案</p><p class="k">衡量</p><p class="d">續約率、交叉轉換率</p></div>
+</div>
+<aside>接下來是行銷。我把行銷沿著顧客旅程分成三段：找得到、信得過、留下來。
+
+找得到：有需求的人一搜尋就看到我們。主要靠 Google 商家，分別經營自習室、補習班、教室出租三組關鍵字，再加上 IG、Threads 經營讀書日常。
+
+信得過：讓人願意走進來體驗一次。靠真實內容，不靠形容詞：會員故事、上榜牆、學習曲線、場地實拍。
+
+留下來：把常客變成另一種客人。靠 LINE 分眾、會員分級和組合方案。
+
+預算我優先放在第三段，因為留住一位會員比找到一位新客人便宜得多，而且留下來的人，才會讓飛輪轉。
+
+【補充】這個架構對應行銷常說的漏斗：曝光、考慮、轉換、留存。差別是我把重點放在漏斗底部，因為空間型生意的獲利來自重複消費。
+
+【補充】Local SEO 的三個基本功：商家資訊完整（營業時間、照片、服務項目）、評價數量和回覆率、在地關鍵字。家長搜尋「XX區自習室」時，地圖上前幾名會拿走大部分點擊。
+
+【補充】LINE 分眾的意思是：準備高考的會員只收到公職講座的訊息，家長只收到課程資訊。訊息越準，被封鎖的機率越低。</aside>
+</section>
+</div>
+<div class="frame"><section id="campaigns" style="background:#ECE4D4">
+<div class="eyebrow"><div class="bar"></div><p class="label">08｜行銷活動範例</p></div>
+<h2 class="title">四個可以馬上執行的活動</h2>
+<div class="cards four">
+<div class="card"><h3>考季衝刺 30 天</h3><p class="k">對象｜管道</p><p class="d">高中生、考公職族｜IG、Threads</p><p class="k">透過</p><p class="d">連續打卡自習 30 天送一週，打卡照自動變成社群素材</p><p class="k">做到</p><p class="d">新會員＋免費內容</p></div>
+<div class="card"><h3>講師帶班計畫</h3><p class="k">對象｜管道</p><p class="d">場租講師｜LINE、講師社群</p><p class="k">透過</p><p class="d">學員領 3 天自習體驗券；講師帶進的會員數可換場租折扣</p><p class="k">做到</p><p class="d">場租客轉成會員</p></div>
+<div class="card"><h3>家長學習週報</h3><p class="k">對象｜管道</p><p class="d">課程家長｜LINE 官方帳號</p><p class="k">透過</p><p class="d">每週推送出席、作業與進步曲線，附家長進修講座邀請</p><p class="k">做到</p><p class="d">續報率、家長回流</p></div>
+<div class="card"><h3>評價接力</h3><p class="k">對象｜管道</p><p class="d">全客群｜Google 商家</p><p class="k">透過</p><p class="d">會員滿一週、課程首次成果、場租結束當天邀請留評價，每則都回覆</p><p class="k">做到</p><p class="d">在地搜尋排名</p></div>
+</div>
+<aside>策略要落地，這頁是四個可以馬上執行的活動。
+
+第一，考季衝刺 30 天：連續打卡自習 30 天送一週。打卡照片同時變成社群素材，等於會員幫我們產內容。
+
+第二，講師帶班計畫：講師的學員可以領三天自習體驗券，講師帶進來的會員數可以換場租折扣。這是把場租客變成會員的開關。
+
+第三，家長學習週報：每週用 LINE 推送孩子的出席、作業和進步曲線，順便邀請家長參加進修講座。
+
+第四，評價接力：在三個時機邀請留評價，會員滿一週、課程第一次看到成果、場租結束當天，而且每一則都回覆。
+
+【補充】四個活動各自對應飛輪的一環：衝刺 30 天推「會員增加」，講師帶班推「新學員流入」，家長週報推「留存」，評價接力推「找得到」。
+
+【補充】為什麼選這四個？共同點是成本低、可量測、可重複。我會先挑兩個試跑一季，看數據再決定要不要擴大。
+
+【補充】邀評價的時機很重要：要在客人滿意度最高的那一刻開口，例如剛看到成果時，而不是隨機發問卷。</aside>
+</section>
+</div>
+<div class="frame"><section id="calendar" class="alt" style="background:#F4EEE3">
+<div class="eyebrow"><div class="bar"></div><p class="label">09｜年度行銷節奏</p></div>
+<h2 class="title">跟著考季與寒暑假，每個月都有話題</h2>
+<p class="lead">透過跟著考季與寒暑假排檔期，做到每個月都有對外說話的理由。</p>
+<svg aria-label="年度行銷節奏：自習會員、課程家長、講師場租三條檔期" viewBox="0 0 1664 440" width="1664" height="440" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#E0D4BE" stroke-width="2"><line x1="240" y1="44" x2="240" y2="430"/><line x1="358" y1="44" x2="358" y2="430"/><line x1="476" y1="44" x2="476" y2="430"/><line x1="594" y1="44" x2="594" y2="430"/><line x1="712" y1="44" x2="712" y2="430"/><line x1="830" y1="44" x2="830" y2="430"/><line x1="948" y1="44" x2="948" y2="430"/><line x1="1066" y1="44" x2="1066" y2="430"/><line x1="1184" y1="44" x2="1184" y2="430"/><line x1="1302" y1="44" x2="1302" y2="430"/><line x1="1420" y1="44" x2="1420" y2="430"/><line x1="1538" y1="44" x2="1538" y2="430"/><line x1="1656" y1="44" x2="1656" y2="430"/></g>
+<g stroke="#D3C3A6" stroke-width="2"><line x1="0" y1="180" x2="1656" y2="180"/><line x1="0" y1="310" x2="1656" y2="310"/></g>
+<g font-family="Noto Sans TC, sans-serif" font-size="24" fill="#6E5E4E" text-anchor="middle"><text x="299" y="30">1月</text><text x="417" y="30">2月</text><text x="535" y="30">3月</text><text x="653" y="30">4月</text><text x="771" y="30">5月</text><text x="889" y="30">6月</text><text x="1007" y="30">7月</text><text x="1125" y="30">8月</text><text x="1243" y="30">9月</text><text x="1361" y="30">10月</text><text x="1479" y="30">11月</text><text x="1597" y="30">12月</text></g>
+<g font-family="Noto Sans TC, sans-serif" font-size="28" font-weight="700" fill="#4A3220"><text x="0" y="124">自習會員</text><text x="0" y="254">課程家長</text><text x="0" y="384">講師場租</text></g>
+<g fill="#6B4A2C"><rect x="244" y="75" width="228" height="80" rx="8"/><rect x="716" y="75" width="346" height="80" rx="8"/><rect x="1306" y="75" width="228" height="80" rx="8"/><rect x="1542" y="75" width="110" height="80" rx="8"/></g>
+<g font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700" fill="#F4EADB" text-anchor="middle"><text x="358" y="123">寒假學測衝刺</text><text x="889" y="123">考季衝刺 30 天</text><text x="1420" y="123">期中讀書會</text><text x="1597" y="123">上榜牆</text></g>
+<g fill="#C9A877"><rect x="362" y="205" width="110" height="80" rx="8"/><rect x="834" y="205" width="346" height="80" rx="8"/><rect x="1188" y="205" width="110" height="80" rx="8"/></g>
+<g font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700" fill="#3A2A1C" text-anchor="middle"><text x="417" y="253">春季班</text><text x="1007" y="253">暑期班招生</text><text x="1243" y="253">秋季班</text></g>
+<g fill="#E3D6BE" stroke="#C9A877" stroke-width="2"><rect x="480" y="335" width="110" height="80" rx="8"/><rect x="1188" y="335" width="110" height="80" rx="8"/><rect x="1424" y="335" width="110" height="80" rx="8"/></g>
+<g font-family="Noto Sans TC, sans-serif" font-size="24" font-weight="700" fill="#3A2A1C" text-anchor="middle"><text x="535" y="383">講師招募</text><text x="1243" y="383">講師招募</text><text x="1479" y="383">內訓提案</text></g>
+</svg>
+<p class="note">月份為規劃示意，實際依當年度考試日程與學校行事曆調整。</p>
+<aside>行銷最怕想到才做。這頁是一整年的檔期。
+
+自習會員跟著考季走：一到二月寒假衝刺學測，五到七月考季衝刺，十到十一月期中讀書會，十二月做年度上榜牆。
+
+課程跟著寒暑假和開學走：二月春季班，六到八月暑期班招生，九月秋季班。
+
+講師這條線：三月和九月辦講師招募，十一月向企業提內訓方案，因為年底是企業編下一年度預算的時候。
+
+這樣排的好處是每個月都有對外說話的理由，社群內容不會斷。
+
+【補充】月份是示意，實際要對照當年度學測、會考、國考的日期和學校行事曆調整。
+
+【補充】淡季怎麼辦？學生比較少的月份，主打上班族的證照和進修族群，平衡季節性。
+
+【補充】這張表接手後會變成內部的行銷行事曆，每個檔期提前一個月準備素材。</aside>
+</section>
+</div>
+<div class="frame"><section id="measure" class="alt" style="background:#F4EEE3">
+<div class="eyebrow"><div class="bar"></div><p class="label">10｜衡量與路徑</p></div>
+<h2 class="title">三階段推進，用交叉轉換率判斷飛輪有沒有在轉</h2>
+<p class="gloss">交叉轉換率＝使用兩種以上服務的客人比例；北極星指標＝最重要、要一直盯著的那個數字。</p>
+<div class="phases slim">
+<div class="card now"><h3>短期 0–6 月｜填滿空間</h3><p class="d">月票方案、Google 商家、評價接力</p></div>
+<div class="gate"><x-shape kind="diamond" style="background:#C9A877;width:32px;height:32px"></x-shape><p class="rule">利用率<br>≥ 40%</p></div>
+<div class="card"><h3>中期 7–18 月｜留住人</h3><p class="d">會員分級、讀書會、講師帶班</p></div>
+<div class="gate"><x-shape kind="diamond" style="background:#C9A877;width:32px;height:32px"></x-shape><p class="rule">續約率<br>≥ 60%</p></div>
+<div class="card"><h3>長期 19–36 月｜可以複製</h3><p class="d">社群大使、企業合作、第二據點</p></div>
+</div>
+<table class="kpi">
+<tr><th>指標</th><th>看什麼</th><th>短期</th><th>中期</th><th>長期</th></tr>
+<tr><td><b>交叉轉換率</b>（北極星）</td><td>飛輪有沒有在轉</td><td>建立基準</td><td>≥ 15%</td><td>≥ 25%</td></tr>
+<tr><td>月票續約率</td><td>社群黏不黏</td><td>建立基準</td><td>≥ 60%</td><td>≥ 70%</td></tr>
+<tr><td>社群參與率</td><td>每月參加活動的會員比例</td><td>建立基準</td><td>≥ 30%</td><td>≥ 40%</td></tr>
+<tr><td>時段利用率</td><td>空間有沒有被用滿</td><td>閒置時段 ≥ 40%</td><td>全時段 ≥ 60%</td><td>全時段 ≥ 70%</td></tr>
+</table>
+<p class="note">目標值為提案假設，接手第一個月盤點實際數據後再校準；前 90 天交出第一份數據報告。</p>
+<aside>最後是怎麼推進、怎麼衡量。
+
+上面是三個階段：前六個月填滿空間，七到十八個月留住人，十九到三十六個月讓模式可以複製。階段之間各有一個關卡：時段利用率達到 40%，才進入第二階段；續約率達到 60%，才往擴張走。沒達標就先修正，不硬衝。這也讓老闆可以分階段投資，看到成果再加碼。
+
+下面是指標。只要記一個：交叉轉換率，也就是使用兩種以上服務的客人比例。它上升，代表三條業務真的在互相帶客，飛輪在轉。續約率和社群參與率看社群健不健康，時段利用率看空間有沒有被用滿。
+
+最後，如果只能先做一件事，我會先把自習會員的月票和續約流程做起來。會員留下來，其他的就有人可以帶。
+
+【補充】北極星指標是最能代表長期價值的一個數字，讓團隊的決策都對齊它。選交叉轉換率而不是營收，是因為營收可以靠打折短期衝高，交叉轉換率才能證明模式成立。
+
+【補充】目標數字都是提案假設，第一個月先建立基準，前 90 天交出第一份數據報告。
+
+【可能被問】如果六個月後利用率沒到 40% 怎麼辦？先看是哪個時段沒填滿，再針對那個時段調整，例如白天空就加強場租和企業內訓，而不是全面加碼廣告。</aside>
+</section>
+</div>
+<div class="frame"><section id="onepager" class="split" style="background:#ECE4D4">
+<div class="visual">
+<svg aria-label="空間配置概念圖：自習區、教室、交流區與櫃台" viewBox="0 0 520 792" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="glow"><stop offset="0" stop-color="#F2C27A" stop-opacity="0.55"/><stop offset="1" stop-color="#F2C27A" stop-opacity="0"/></radialGradient></defs>
+<rect x="0" y="0" width="520" height="792" fill="#3A2A1C"/>
+<rect x="28" y="28" width="464" height="736" rx="6" fill="none" stroke="#E9DCC4" stroke-width="4"/>
+<rect x="48" y="48" width="424" height="332" rx="4" fill="#E9DCC4" fill-opacity="0.06" stroke="#C9A877" stroke-width="2"/>
+<text x="64" y="86" fill="#F4EADB" font-size="26" font-weight="700" font-family="Noto Sans TC, sans-serif">自習區</text>
+<circle cx="108" cy="140" r="46" fill="url(#glow)"/><circle cx="212" cy="140" r="46" fill="url(#glow)"/><circle cx="316" cy="140" r="46" fill="url(#glow)"/><circle cx="420" cy="140" r="46" fill="url(#glow)"/>
+<circle cx="108" cy="220" r="46" fill="url(#glow)"/><circle cx="212" cy="220" r="46" fill="url(#glow)"/><circle cx="316" cy="220" r="46" fill="url(#glow)"/><circle cx="420" cy="220" r="46" fill="url(#glow)"/>
+<circle cx="108" cy="300" r="46" fill="url(#glow)"/><circle cx="212" cy="300" r="46" fill="url(#glow)"/><circle cx="316" cy="300" r="46" fill="url(#glow)"/><circle cx="420" cy="300" r="46" fill="url(#glow)"/>
+<g fill="#C9A877"><rect x="72" y="126" width="72" height="28" rx="3"/><rect x="176" y="126" width="72" height="28" rx="3"/><rect x="280" y="126" width="72" height="28" rx="3"/><rect x="384" y="126" width="72" height="28" rx="3"/><rect x="72" y="206" width="72" height="28" rx="3"/><rect x="176" y="206" width="72" height="28" rx="3"/><rect x="280" y="206" width="72" height="28" rx="3"/><rect x="384" y="206" width="72" height="28" rx="3"/><rect x="72" y="286" width="72" height="28" rx="3"/><rect x="176" y="286" width="72" height="28" rx="3"/><rect x="280" y="286" width="72" height="28" rx="3"/><rect x="384" y="286" width="72" height="28" rx="3"/></g>
+<g fill="#E9DCC4" fill-opacity="0.55"><circle cx="108" cy="168" r="8"/><circle cx="212" cy="168" r="8"/><circle cx="316" cy="168" r="8"/><circle cx="420" cy="168" r="8"/><circle cx="108" cy="248" r="8"/><circle cx="212" cy="248" r="8"/><circle cx="316" cy="248" r="8"/><circle cx="420" cy="248" r="8"/><circle cx="108" cy="328" r="8"/><circle cx="212" cy="328" r="8"/><circle cx="316" cy="328" r="8"/><circle cx="420" cy="328" r="8"/></g>
+<rect x="48" y="400" width="250" height="250" rx="4" fill="#E9DCC4" fill-opacity="0.06" stroke="#C9A877" stroke-width="2"/>
+<text x="64" y="438" fill="#F4EADB" font-size="26" font-weight="700" font-family="Noto Sans TC, sans-serif">教室</text>
+<line x1="72" y1="466" x2="274" y2="466" stroke="#F4EADB" stroke-width="6" stroke-linecap="round"/>
+<g fill="#C9A877"><rect x="72" y="498" width="90" height="24" rx="3"/><rect x="184" y="498" width="90" height="24" rx="3"/><rect x="72" y="552" width="90" height="24" rx="3"/><rect x="184" y="552" width="90" height="24" rx="3"/><rect x="72" y="606" width="90" height="24" rx="3"/><rect x="184" y="606" width="90" height="24" rx="3"/></g>
+<rect x="314" y="400" width="158" height="250" rx="4" fill="#E9DCC4" fill-opacity="0.06" stroke="#C9A877" stroke-width="2"/>
+<text x="330" y="438" fill="#F4EADB" font-size="26" font-weight="700" font-family="Noto Sans TC, sans-serif">交流區</text>
+<circle cx="393" cy="510" r="48" fill="url(#glow)"/><circle cx="393" cy="596" r="48" fill="url(#glow)"/>
+<g fill="#C9A877"><circle cx="393" cy="510" r="22"/><circle cx="393" cy="596" r="22"/></g>
+<g fill="#E9DCC4" fill-opacity="0.55"><circle cx="355" cy="510" r="8"/><circle cx="431" cy="510" r="8"/><circle cx="355" cy="596" r="8"/><circle cx="431" cy="596" r="8"/></g>
+<rect x="48" y="670" width="424" height="74" rx="4" fill="none" stroke="#C9A877" stroke-width="2" stroke-dasharray="8 6"/>
+<text x="64" y="716" fill="#F4EADB" font-size="24" font-weight="700" font-family="Noto Sans TC, sans-serif">櫃台｜空間主持人</text>
+<line x1="388" y1="764" x2="460" y2="764" stroke="#3A2A1C" stroke-width="8"/>
+<text x="424" y="716" fill="#E9DCC4" font-size="24" text-anchor="middle" font-family="Noto Sans TC, sans-serif">入口</text>
+</svg>
+</div>
+<div class="copy">
+<div class="eyebrow"><div class="bar"></div><p class="label">總結｜一頁看懂整個計畫</p></div>
+<h1>社區學習基地</h1>
+<p class="tagline">自習、上課、開課，學習的第二個家。</p>
+<p class="body">透過自習會員的訂閱制（MRR，像 Netflix 一樣每月固定進帳）和時段切換（白天場租、傍晚課程、夜間自習），讓同一坪空間一天賺好幾次（時段坪效）；再透過空間主持人經營社群，做到三種客群交叉導流，形成成長飛輪。</p>
+<div class="tags"><p class="tag">訂閱制自習</p><p class="tag">課程教室</p><p class="tag">場地租借</p><p class="tag">社群活動</p></div>
+<div class="stats">
+<div class="stat"><p class="num">7.12%</p><p class="lbl">全球課輔市場每年平均成長（CAGR）</p></div>
+<div class="stat"><p class="num">35.5%</p><p class="lbl">亞太區市占，全球最大</p></div>
+<div class="stat"><p class="num">交叉轉換率</p><p class="lbl">北極星指標：最該盯著的數字</p></div>
+</div>
+<div class="road">
+<div class="leg now"><p class="when">0–6 月｜獲客</p><p class="what">會員系統、Google 地圖曝光</p></div>
+<div class="leg"><p class="when">7–18 月｜留存</p><p class="what">社群活動、組合方案</p></div>
+<div class="leg"><p class="when">19–36 月｜擴張</p><p class="what">SOP、第二據點評估</p></div>
+</div>
+</div>
+<p class="source" style="bottom:59px;left:50%;transform:translateX(-50%)">資料來源：IMARC 課輔市場報告（2026）。左圖為空間配置概念示意；KPI 門檻接手後依實際數據校準。</p>
+<aside>最後用一頁總結今天的內容。
+
+這個專案叫「社區學習基地」：自習、上課、開課都在同一個地方。商業模式的核心是自習會員的訂閱制，像 Netflix 一樣每月固定收費，收入穩定；再用時段切換，白天出租場地、傍晚上課、晚上自習，讓同一個空間一天賺好幾次。
+
+行銷就是三步：找得到、信得過、留下來。判斷成功只看一個數字：交叉轉換率，也就是有多少客人用了兩種以上的服務。
+
+如果只能先做一件事，我會先把自習會員的月票和續約做起來。會員留下來，課程和場租就有人可以帶。謝謝大家，歡迎提問。
+
+【補充】MRR 是 Monthly Recurring Revenue，每月經常性收入。CAGR 是年複合成長率，可以理解成每年平均成長多少。</aside>
+</section>
+</div>
+</div>
+<script>
+function fit(){var w=Math.min(window.innerWidth-32,1600),k=w/1920;document.querySelectorAll('.frame').forEach(function(f){f.style.width=w+'px';f.style.height=(1080*k)+'px';f.firstElementChild.style.transform='scale('+k+')';});}
+window.addEventListener('resize',fit);fit();
+</script></body></html>
