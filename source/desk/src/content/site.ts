@@ -2,7 +2,7 @@
 import type { Text } from '../lang'
 
 // IG 帳號，不含 @。空白就不顯示連結。
-const IG: string = ''
+const IG: string = 'soholun.design'
 
 export const site: { name: string; caption: Text; place: Text; email: string; links: { label: string; href: string }[] } = {
   name: '阿倫',
