@@ -1,0 +1,30 @@
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{font:18px/1.75 Archivo,"Noto Sans TC",system-ui,sans-serif;overflow-x:clip;background:var(--bg);color:var(--fg)}
+h2,h3{font-weight:900;line-height:1.12}ul{list-style:none;padding:0}
+a{color:inherit;text-underline-offset:6px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:4px solid #fff;box-shadow:0 0 0 8px #000}
+img,video,svg{display:block;max-width:100%}
+.sr{position:absolute;clip-path:inset(50%)}
+/* 作品內頁 */
+dialog{border:0;padding:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--panel);color:var(--panel-fg)}
+dialog[open]{display:grid;grid-template-columns:1fr minmax(320px,30vw)}
+.shots{overflow:auto;height:100dvh;padding:28px;display:grid;gap:20px;align-content:start;justify-items:center;background:var(--stage)}
+.shots img,.shots video{width:100%;height:auto}
+.shots.tall img{max-width:820px}.shots.tall video{width:auto;height:calc(100dvh - 56px)}
+.shots.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,44%),1fr))}
+.shots img[src*="-m."]{max-width:420px}
+.info{height:100dvh;overflow:auto;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column;gap:22px}
+.info h2{font-size:clamp(36px,3.9vw,60px)}.info dt{font-weight:900}.info dd{margin-bottom:16px}.info>a{font-weight:700}
+.info nav{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:12px}
+.info nav button{border:2px solid;padding:9px 18px;font-weight:700;min-height:46px}
+.info nav button:hover{background:var(--panel-fg);color:var(--panel)}
+@media(max-width:760px){
+  dialog[open]{display:block;overflow:auto}
+  .info{height:auto;overflow:visible;padding:24px 20px 20px}
+  .info nav{position:fixed;inset:auto 0 0;z-index:3;background:var(--panel);padding:10px 20px;border-top:3px solid}
+  .shots{height:auto;padding:14px 14px 96px;gap:14px}.shots.tall video{width:100%;height:auto}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+@media(min-width:761px){#work .shots>video{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 48px);margin-inline:auto;display:block}}

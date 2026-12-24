@@ -1,0 +1,102 @@
+@font-face{font-family:Noto;font-weight:300;src:url(font/noto-300.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Noto;font-weight:400;src:url(font/noto-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Noto;font-weight:500;src:url(font/noto-500.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--ink:#12323f;--ice:#d9ebf1;--mid:#8fbccb;--deep:#1d5a70;--g:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{font:400 17px/1.75 Noto,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+h1,h2{font-weight:300;letter-spacing:.02em}h3,dt,th,summary{font-weight:500}
+h2{font-size:clamp(30px,3.7vw,54px);line-height:1.35}
+h3{font-size:22px;line-height:1.4}
+img,svg{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+input,select,textarea,button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+
+header{display:flex;align-items:center;gap:32px;padding:20px var(--g)}
+.name{font-size:21px;font-weight:500;letter-spacing:.08em}
+nav{display:flex;gap:30px;margin-left:auto}nav a{padding:10px 0}nav a:hover,.week a:hover{text-decoration:underline;text-underline-offset:6px}
+.cta{background:var(--ink);color:#fff;padding:10px 24px}
+
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr) 250px;gap:clamp(24px,4vw,64px);padding:0 0 0 var(--g);align-items:end}
+.hero h1{writing-mode:vertical-rl;font-size:min(10.6vw,18.4svh);line-height:1;letter-spacing:.04em;align-self:start;padding-top:1svh;white-space:nowrap}
+.hero h1 span{display:inline}
+.hero picture{order:3;grid-column:3/4}
+.hero{grid-template-columns:auto 230px minmax(0,1fr)}
+.hero img{width:100%;height:calc(100svh - 88px);min-height:520px;object-fit:cover;object-position:40% 50%}
+.lead{order:2;padding-bottom:8px}.lead p{font-size:23px;line-height:1.6;margin-bottom:30px}
+.lead dt{margin-top:12px}.lead dl{font-size:16px;line-height:1.65}
+
+.spine{background:var(--ice);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,6vw,110px);padding:clamp(60px,8vw,130px) var(--g);align-items:center}
+.spine svg{width:min(100%,370px);margin:auto}
+.g0{fill:var(--mid)}.g1{fill:var(--deep)}.g2{fill:var(--ink)}
+.spine dl{margin:44px 0 30px;max-width:660px}
+.spine dl div{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:center;padding:12px 0}
+.spine dt{display:flex;align-items:baseline;gap:14px;font-size:19px}
+.spine dt b{font-weight:300;font-size:76px;line-height:1;letter-spacing:-.03em}
+.spine div>p{max-width:34em}
+
+.class,.week,.room{padding:clamp(60px,8vw,130px) var(--g) 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,32px);margin-top:40px}
+.three img{width:100%}.three h3{margin:18px 0 6px}.three h3 span{font-weight:400;font-size:17px;color:var(--deep);margin-left:6px}
+.three p{max-width:24em}
+table{border-collapse:collapse;width:100%}
+.price{margin-top:clamp(44px,5vw,80px);font-variant-numeric:tabular-nums}
+.price caption{text-align:left;padding-bottom:10px}
+.price th,.price td{text-align:left;padding:15px 0;border-top:1px solid var(--mid);vertical-align:baseline}
+.price thead td,.price thead th{border:0;padding-bottom:6px}
+.price tbody th{font-size:21px;width:28%}.price tbody td{font-size:clamp(24px,3vw,42px);font-weight:300;line-height:1.2}
+.price small{font-size:16px;font-weight:400;margin-left:18px}
+.try>*{background:var(--ice)}.try th{padding-left:18px!important}
+.fine{margin-top:18px;max-width:46em}
+
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+.week table{table-layout:fixed}
+.week th{text-align:left;font-variant-numeric:tabular-nums}.week thead th{padding:0 0 10px 12px}.week thead td{width:84px}
+.week td{padding:3px;height:62px}.week tbody th{font-weight:400}
+.week a{display:flex;align-items:center;height:100%;min-height:56px;padding:6px 12px;line-height:1.3}
+.week .group{background:var(--ice)}.week .duo{background:var(--mid)}.week .solo{background:var(--deep);color:#fff}
+.tabs,.tm{display:none}
+
+.room{padding-top:clamp(70px,9vw,150px)}
+.room>img{width:100vw;max-width:none;margin-left:calc(var(--g)*-1)}
+.room h2{margin-top:clamp(36px,4vw,64px)}
+
+.first{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);padding:clamp(70px,9vw,150px) var(--g);align-items:start}
+.first>img{width:100%}
+.first h3{margin:28px 0 4px}.first p{max-width:34em}
+.faq{margin-top:44px}
+summary{cursor:pointer;padding:15px 0;list-style:none;display:flex;justify-content:space-between;font-size:18px;border-top:1px solid var(--mid)}
+summary::-webkit-details-marker{display:none}summary::after{content:"＋";font-weight:300}details[open] summary::after{content:"－"}
+details p{padding-bottom:18px}
+
+.book{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,110px);padding:clamp(60px,7vw,110px) var(--g)}
+.book form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.book input,.book select,.book textarea{display:block;width:100%;margin-top:4px;min-height:52px;padding:11px 14px;background:#fff;color:var(--ink);border:0;border-radius:0}
+.wide,.book button,#msg{grid-column:1/-1}
+.book button{justify-self:start;background:var(--ice);color:var(--ink);font-weight:500;border:0;padding:14px 40px;cursor:pointer}
+.book :focus-visible{outline-color:#fff}
+footer{background:var(--ink);color:#fff;padding:0 var(--g) 34px;display:flex;flex-wrap:wrap;gap:6px 36px;align-items:baseline;font-size:15px}
+
+@media(max-width:1080px) and (min-width:761px){.hero{grid-template-columns:auto minmax(0,1fr)}.hero picture{grid-column:2}.lead{order:4;grid-column:1/-1;display:flex;gap:60px;padding-right:var(--g)}}
+@media(max-width:760px){
+  h2{font-size:27px}
+  header{gap:12px;flex-wrap:wrap;padding:14px var(--g)}header nav{order:3;width:100%;margin:0;justify-content:space-between;gap:8px;font-size:15.5px}
+  .cta{margin-left:auto;padding:8px 18px}nav a{padding:8px 0}
+  .hero{grid-template-columns:auto minmax(0,1fr);gap:20px}
+  .hero h1{font-size:min(19vw,13.5svh);order:1}
+  .hero picture{order:2;grid-column:2}.hero img{height:min(112vw,66svh);min-height:0}
+  .lead{order:3;grid-column:1/-1;padding:6px var(--g) 40px 0;display:grid;grid-template-columns:1fr;gap:10px}.lead p{margin:0;font-size:22px}.lead br{}
+  .lead dl{display:grid;grid-template-columns:3.4em 1fr}.lead dt{margin:0}
+  .spine,.first,.book{grid-template-columns:minmax(0,1fr)}
+  .spine svg{width:210px}
+  .spine dl div{grid-template-columns:112px 1fr;gap:12px;align-items:start}.spine dt{flex-direction:column;gap:0;font-size:17px}.spine dt b{font-size:58px}
+  .three{grid-template-columns:minmax(0,1fr);gap:36px}
+  .price tbody th{font-size:17px;width:30%}.price small{display:block;margin:4px 0 0}.try th{padding-left:10px!important}
+  .tabs{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:14px}
+  .tabs input{position:absolute;opacity:0;width:1px}.tabs label{text-align:center;padding:10px 0;border-bottom:1px solid var(--mid)}
+  .tabs input:checked+label{background:var(--ink);color:#fff}.tabs input:focus-visible+label{outline:2px solid var(--deep)}
+  .week thead,.week tbody th{display:none}.week table,.week tbody,.week tr{display:block}.week td{display:none;height:auto;padding:3px 0}
+  .tm{display:inline;width:5em;font-variant-numeric:tabular-nums}
+  .book form{grid-template-columns:minmax(0,1fr)}
+  .week:has(#day0:checked) td[data-d="0"]{display:block}.week:has(#day0:checked) td[data-d="0"]:empty{display:none}.week:has(#day1:checked) td[data-d="1"]{display:block}.week:has(#day1:checked) td[data-d="1"]:empty{display:none}.week:has(#day2:checked) td[data-d="2"]{display:block}.week:has(#day2:checked) td[data-d="2"]:empty{display:none}.week:has(#day3:checked) td[data-d="3"]{display:block}.week:has(#day3:checked) td[data-d="3"]:empty{display:none}.week:has(#day4:checked) td[data-d="4"]{display:block}.week:has(#day4:checked) td[data-d="4"]:empty{display:none}.week:has(#day5:checked) td[data-d="5"]{display:block}.week:has(#day5:checked) td[data-d="5"]:empty{display:none}.week:has(#day6:checked) td[data-d="6"]{display:block}.week:has(#day6:checked) td[data-d="6"]:empty{display:none}
+}

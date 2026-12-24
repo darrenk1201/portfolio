@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>再一圈甜甜圈</title>
+<meta name="claude:search" content="虛構甜甜圈店「再一圈」的動態官網示範。六種口味會滾進滾出並換掉整頁顏色，往下捲會穿過甜甜圈的洞，可以自己裝一盒六顆並填自取單。撞色、大字、真實照片。">
+<meta name="description" content="再一圈甜甜圈，每天現炸六種口味，賣完為止。示範作品，店家為虛構。">
+<link rel="icon" href="img/pink-s.webp">
+<link rel="preload" as="image" href="img/pink.webp">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#hero">再一圈</a>
+  <nav>
+    <a href="#flavours">口味</a><a href="#day">製作</a><a href="#order">裝一盒</a><a href="#shop">店面</a>
+  </nav>
+  <a class="bag" href="#order">盒子 <b id="bagn">0</b>/6</a>
+</header>
+
+<main>
+<section id="hero" aria-label="今日口味">
+  <div class="stage">
+    <div class="wipe" id="wipe"></div>
+    <h1 class="word"><span class="ch"><b id="c1">草</b></span><span class="ch"><b id="c2">莓</b></span><span class="sr">甜甜圈，再一圈</span></h1>
+    <div class="portal" id="portal"><img src="img/box.webp" alt="盒子裡六種口味的甜甜圈，由上往下拍"></div>
+    <div class="dz" id="dz"><div class="dx" id="dx"><img id="big" src="img/pink.webp" alt="草莓甜甜圈" draggable="false"></div></div>
+    <div class="info">
+      <p id="desc">草莓果泥淋面，撒彩色糖針。通常第一個賣完。</p>
+      <div class="pick" id="pick" role="group" aria-label="選口味"></div>
+      <button class="add" id="heroadd"><span id="price">60 元</span>放進盒子</button>
+    </div>
+    <div class="note" id="note"><h2>每天早上炸六種，<br>賣完就收。</h2><p>中午十二點開門。想確定吃得到，先裝好一盒再來拿。</p><a href="#order">裝一盒</a></div>
+  </div>
+</section>
+
+<section id="flavours" aria-label="口味"></section>
+
+<section id="day" aria-label="製作過程">
+  <div class="sky">
+    <div class="track" id="track">
+      <article><time>03:40</time><h3>和麵</h3><p>麵粉、蛋、奶油、酵母。奶油最後才下，麵團要能拉出薄膜。</p></article>
+      <article><time>05:20</time><h3>等它長大</h3><p>第一次發酵九十分鐘。這段時間拿來煮果泥。</p></article>
+      <article><time>07:30</time><h3>挖洞</h3><p>擀平、壓圈。挖下來的小圓麵團也會炸，我們自己吃。</p></article>
+      <article><time>10:00</time><h3>下鍋</h3><p>一面九十秒，翻面再九十秒，腰上會留一圈白。</p></article>
+      <article><time>11:10</time><h3>淋面</h3><p>涼到不燙手才淋，糖針要在一分鐘內撒完。</p></article>
+      <article><time>12:00</time><h3>開門</h3><p>最早來的人可以先挑。</p></article>
+    </div>
+    <div class="road"></div>
+    <img class="roller" id="roller" src="img/mint.webp" alt="">
+  </div>
+</section>
+
+<section id="order" aria-label="裝一盒">
+  <div class="tray">
+    <h2>自己裝一盒</h2>
+    <p>點甜甜圈放進盒子，點盒子裡的可以拿出來。</p>
+    <div class="opts" id="opts"></div>
+    <button class="rand" id="rand">幫我選</button>
+  </div>
+  <div class="right">
+    <div class="box" id="box" aria-live="polite"></div>
+    <div class="sum"><p id="sumt">還可以放 6 顆</p><strong id="sumn">0 元</strong></div>
+    <form id="form" novalidate>
+      <label>取貨日<select id="d"></select></label>
+      <label>時間<select id="t"><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></label>
+      <label>怎麼稱呼<input id="who" autocomplete="off" maxlength="12"></label>
+      <button id="go">預留這一盒</button>
+      <p class="msg" id="msg" role="status">到店付款。這是示範網站，不會真的送出訂單。</p>
+    </form>
+  </div>
+</section>
+
+<section id="shop" aria-label="店面資訊">
+  <img src="img/hand.webp" alt="一隻手從盒子裡拿起薄荷甜甜圈" loading="lazy">
+  <div>
+    <h2>來店裡拿</h2>
+    <dl>
+      <div><dt>時間</dt><dd>週三到週日，12:00 到賣完<br>週一、週二休息</dd></div>
+      <div><dt>地址</dt><dd>台南市示範路 6 號一樓<br>門口可以停腳踏車</dd></div>
+      <div><dt>放多久</dt><dd>當天吃最好。隔天用烤箱 150 度烤三分鐘，糖霜會再亮起來。不要冰。</dd></div>
+      <div><dt>過敏</dt><dd>全部口味都有麩質、蛋、奶。廚房也會用到堅果。</dd></div>
+      <div><dt>大量訂</dt><dd>30 顆以上請提早三天，可以指定顏色。</dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<footer id="end">
+  <div class="pit" id="pit" aria-hidden="true"></div>
+  <button id="more">再一圈</button>
+  <p>示範作品，店家與地址皆為虛構。設計與製作：Darren</p>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/Draggable.min.js"></script>
+<script src="vendor/InertiaPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="vendor/matter.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

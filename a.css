@@ -1,0 +1,90 @@
+
+:root{--bg:#000;--fg:#f6f1cf;--panel:#f6f1cf;--panel-fg:#0b0b0b;--stage:#0b0b0b;--red:#e2432b;--pad:clamp(16px,3vw,44px)}
+.wall{height:100dvh;min-height:560px;display:grid;grid-template:repeat(2,1fr)/repeat(4,1fr);gap:8px;padding:8px}
+.t{position:relative;overflow:hidden;background:var(--k)}
+.t .g{position:absolute;inset:0;transition:transform .7s cubic-bezier(.7,0,.15,1)}
+.t .g svg{width:100%;height:100%;padding:clamp(10px,1.5vw,24px);padding-bottom:clamp(38px,3.4vw,50px)}
+.t .g svg>*{animation:in .8s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--n)*70ms)}
+@keyframes in{from{transform:translateY(130px)}}
+.t .w{position:absolute;inset:0;background:var(--m);display:grid;place-items:center;transform:translateY(101%);transition:transform .7s cubic-bezier(.7,0,.15,1)}
+.t .w img,.t .w video{width:100%;height:100%;object-fit:cover;object-position:top}
+.t .w.fit img{object-fit:contain;object-position:center}
+.t:nth-child(even) .w{transform:translateX(101%)}
+.t:is(:hover,:focus-visible,.on) .g{transform:translateY(-101%)}.t:nth-child(even):is(:hover,:focus-visible,.on) .g{transform:translateX(-101%)}
+.t:is(:hover,:focus-visible,.on) .w{transform:none!important}
+.t b{position:absolute;left:0;bottom:0;padding:4px 14px 4px clamp(10px,1.5vw,24px);font-weight:900;font-size:clamp(15px,1.35vw,20px);color:var(--l);transition:background .3s,color .3s}
+.t:is(:hover,:focus-visible,.on) b{background:#000;color:var(--fg)}
+.me{padding:clamp(10px,1.4vw,24px);display:flex;flex-direction:column;justify-content:space-between;font-size:clamp(14px,1.25vw,18px);line-height:1.6}
+.me strong{display:block;font-weight:900;font-size:clamp(26px,3.3vw,52px);line-height:1.08;margin-bottom:.3em}
+.me a{font-weight:700}
+
+/* 字母自己會動的零件 */
+.t .g svg>.dot{transform-box:fill-box;transition:translate .25s}
+.t:nth-child(1) svg>:last-child{animation:in .8s cubic-bezier(.2,.9,.2,1) both,swing 3.6s 1s cubic-bezier(.7,0,.2,1) infinite;transform-origin:42px 55px}
+.t:nth-child(3) svg>[fill=none]{stroke-dasharray:150;animation:flow 3.2s calc(1s + var(--n)*90ms) cubic-bezier(.6,0,.2,1) infinite backwards}
+.t:nth-child(4) svg>.dot{animation:slide 2.8s 1s cubic-bezier(.7,0,.2,1) infinite alternate}
+.t:nth-child(5) svg>.dot{animation:in .8s both,tuck 2.4s calc(1s + var(--n)*70ms) cubic-bezier(.7,0,.2,1) infinite alternate}
+.t:nth-child(6) svg>.dot{animation:down 3s 1s cubic-bezier(.7,0,.2,1) infinite alternate}
+.t:nth-child(6) svg>.dot:last-child{animation-name:up}
+@keyframes swing{0%,20%{transform:rotate(0)}50%,70%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+@keyframes flow{0%,55%{stroke-dashoffset:0}76%{stroke-dashoffset:-150}76.1%{stroke-dashoffset:150}100%{stroke-dashoffset:0}}
+@keyframes slide{0%,15%{transform:translateX(-14px)}85%,100%{transform:translateX(14px)}}
+@keyframes tuck{0%,25%{transform:none}100%{transform:translateX(-26px)}}
+@keyframes down{0%,20%{transform:none}100%{transform:translateY(20px)}}
+@keyframes up{0%,20%{transform:none}100%{transform:translateY(-20px)}}
+
+/* 作品：一件一個色場 */
+.work{height:calc(100vh*(1.9 + .42*var(--n)));background:var(--bg);color:var(--fg)}
+.stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+.word{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 2vw;font:900 1vw/1 "Noto Sans TC",sans-serif}
+.side{display:block;--fs:min(25vw,calc(92vh/var(--rows)));font-size:var(--fs)}
+.side .char{display:block}
+.char{position:relative;color:transparent;line-height:1;height:1em;text-align:center}
+.char i{position:absolute;inset:0;font-style:normal;color:var(--fg);will-change:transform}
+.char i::before{content:attr(data-c)}
+.char i:nth-of-type(1){z-index:6}.char i:nth-of-type(2){z-index:5;color:var(--g1)}.char i:nth-of-type(3){z-index:4;color:var(--g2)}.char i:nth-of-type(4){z-index:3;color:var(--g3)}.char i:nth-of-type(5){z-index:2;color:var(--g4)}.char i:nth-of-type(6){z-index:1;color:var(--g5)}
+.plate{position:absolute;inset:0;margin:auto;width:43vw;height:fit-content;z-index:10;display:grid;gap:20px}
+.pages{position:relative;display:block;width:min(100%,calc(62vh*var(--ar)));padding:0;border:0;background:#000;overflow:hidden;cursor:zoom-in}
+.pages>*{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.cap h2{font-size:clamp(28px,3.1vw,52px);line-height:1.1;margin:0}
+.cap p{margin:.35em 0;font-size:clamp(16px,1.25vw,20px);max-width:30em}.cap .kind{font-weight:700}
+.more{margin-top:10px;min-height:48px;padding:8px 24px;border:0;background:var(--fg);color:var(--bg);font-weight:900;font-size:18px}
+.tall .plate{grid-template-columns:auto 1fr;align-items:end;gap:24px}.tall .pages{width:min(26vw,calc(78vh*var(--ar)))}
+
+.hire{background:var(--fg,#f6f1cf);color:#000;padding:clamp(64px,9vw,140px) var(--pad)}
+.hire h2{font-size:clamp(40px,7vw,112px);margin:0 0 .5em;line-height:1.05}
+.hire dl{margin:0;display:grid;gap:clamp(26px,3vw,44px)}
+.hire dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:6px 4vw;align-items:baseline}
+.hire dt{font-weight:900;font-size:clamp(28px,4vw,62px);line-height:1.1}.hire dd{margin:0;font-size:clamp(17px,1.5vw,22px);line-height:1.65}
+.about{background:#0a2a9c;color:#f6f1cf}
+.desk{position:relative;display:block;width:100%;height:100vh;height:100dvh;overflow:hidden;background:#0a2a9c}
+.desk img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.desk picture{display:block;height:100%}
+.desk span{position:absolute;left:var(--pad);bottom:clamp(20px,3vw,44px);background:#f6f1cf;color:#000;font-weight:900;font-size:clamp(22px,2.6vw,40px);line-height:1.2;padding:.6em 1em;transition:background .2s}
+.desk:is(:hover,:focus-visible) img{transform:scale(1.07)}.desk:is(:hover,:focus-visible) span{background:#e2432b}
+.who{padding:clamp(56px,7vw,110px) var(--pad);display:grid;grid-template-columns:5fr 6fr;gap:20px 4vw}
+.who h2{white-space:nowrap;font-size:clamp(40px,5.6vw,92px);margin:0;line-height:1.05}
+.who div{display:grid;gap:1em;font-size:clamp(18px,1.7vw,25px);line-height:1.65;align-content:end}.who p{margin:0}
+#room[open]{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);background:#000}
+#room button{min-height:48px;padding:0 var(--pad);font-weight:900;font-size:18px;background:#000;color:#f6f1cf}#room button:hover{background:#e2432b;color:#000}
+#room iframe{width:100%;height:100%;border:0;display:block}
+.contact{position:relative;background:#e2432b;color:#000;padding:clamp(40px,5vw,80px) var(--pad) 28px;overflow:hidden;--fg:#000;--g1:#f6f1cf;--g2:#d9e021;--g3:#0b6aa8;--g4:#6fa582;--g5:#f0922b}
+.throw{position:relative;display:flex;justify-content:center;font:900 min(44vw,70vh)/1 "Noto Sans TC",sans-serif;cursor:grab;touch-action:pan-y;user-select:none}
+.fly{position:absolute!important;pointer-events:none;z-index:20}
+.reach{position:relative;z-index:12;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;margin-top:4vw}
+.mail{font-weight:900;font-size:clamp(24px,4.2vw,64px);line-height:1.2;color:#000}
+.ig{font-weight:900;font-size:clamp(20px,2.4vw,36px);line-height:1.2;color:#000}
+#copy{border:0;background:#000;color:#f6f1cf;padding:8px 22px;font-weight:900;min-height:48px}
+.note{position:relative;z-index:12;margin:clamp(32px,4vw,56px) 0 0;font-size:15px}
+@media(max-width:760px){
+.wall{height:100dvh;grid-template:repeat(4,1fr)/1fr 1fr}
+.word{align-items:flex-start;padding:28px 12px 0;justify-content:space-between}
+.side{--fs:calc((100vw - 24px)/2);display:flex}
+.work .r2,.word:has(.r2) .side{--fs:calc((100vw - 24px)/3.15)}
+.plate,.tall .plate{inset:auto 0 0;margin:0;width:auto;padding:0 16px calc(20px + env(safe-area-inset-bottom));grid-template-columns:1fr;gap:12px}
+.pages{width:100%}.tall .pages{width:min(100%,calc(46vh*var(--ar)));margin:0 auto}
+.cap p{font-size:16px}.cap .kind{margin:0}
+.hire dl div,.who{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.work{height:auto}.stage{position:relative;min-height:100vh}.pages>:nth-child(n+2){display:none}.t svg *{animation:none!important}}
+.more+.more{margin-left:10px;background:none;color:var(--fg);box-shadow:inset 0 0 0 3px var(--fg)}
+#work .go{justify-self:start;border:0;background:#000;color:#f6f1cf;font-weight:900;padding:8px 24px;min-height:48px}#work .go:hover{background:#e2432b;color:#000}
