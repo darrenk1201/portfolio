@@ -56,16 +56,6 @@ const DEMO = '示範作品：自主練習，店家和活動是虛構的。'
 
 export const projects: Project[] = [
   {
-    id: 'menu', title: '對切冰果室', org: '菜單', period: '示範作品',
-    pitch: '一家賣半顆水果的冰果室。一個人吃不完一顆木瓜，所以整顆 70，半顆 40。',
-    cover: pic('hc-cover', '攤開的菜單封面，切開的木瓜壓在店名上'),
-    slides: [
-      { ...pic('hc-front', '菜單封面'), title: '封面切成兩段', body: '字和木瓜都從中間錯開，還沒打開就知道這家店在賣什麼。' },
-      { ...pic('hc-inner', '菜單內頁，兩半木瓜在中間'), title: '打開菜單，等於切開水果', body: '摺線落在兩半木瓜中間。每一樣都有整份和半份的價錢，芒果冬天沒有，直接用筆劃掉。' },
-    ],
-    metrics: [], disclaimer: PEXELS, stack: [], details: [], links: [],
-  },
-  {
     id: 'teeth', title: '牙齒大探險', org: '簡報', period: '自製教材',
     pitch: '給小朋友的牙齒課，要讓他們看得懂，也願意舉手回答。',
     cover: pic('teeth-0', '黃底封面，一顆黑色大牙齒和標題牙齒大探險'),
@@ -81,14 +71,17 @@ export const projects: Project[] = [
     links: [{ label: '看完整簡報', href: 'https://darrenk1201.github.io/portfolio/teeth/' }],
   },
   {
-    id: 'poster', title: '不插電', org: '海報', period: '示範作品',
-    pitch: '一場沒有音箱的原聲音樂會，要讓路過的人三秒內看懂「不插電」是什麼意思。',
-    cover: pic('up-billboard', '街邊看板上的橘紅色海報，標題不插電'),
+    id: 'ig', title: '冰果室貼文', org: 'IG 圖文', period: '示範作品',
+    pitch: '開店的第一批貼文，每一則介紹一樣水果，要讓人想走進來。圖和文案一起寫。',
+    cover: pic('hc-ig-launch', '開幕貼文：切成兩段的木瓜和店名'),
     slides: [
-      { ...pic('up-poster', '直式主海報'), title: '沒有插上的插頭', body: '標題三個字自己畫。「插」裡面有一個插座，「電」的最後一筆拉成電線，插頭落在版面底部。' },
-      { ...pic('up-landscape', '橫式版本'), title: '橫著也成立', body: '只用橘紅、米白、黑三色，換成橫式看板還是一眼認得出來。' },
+      { ...pic('hc-ig-watermelon', '西瓜貼文：冬天也有'), title: '冬天也有', body: '「十二月還是有人一進門就問，有沒有西瓜汁。有。」' },
+      { ...pic('hc-ig-pitaya', '火龍果貼文：舌頭會紅'), title: '舌頭會紅', body: '「等一下要拍證件照的人，建議改點香蕉牛奶。」' },
+      { ...pic('hc-ig-orange', '柳橙貼文：一杯四顆'), title: '一杯四顆', body: '「點了才壓，所以要等一下。趕時間就先傳訊息，我們先壓好。」' },
+      { ...pic('hc-ig-tomato', '番茄貼文：薑汁番茄'), title: '薑汁番茄', body: '這則直接公開沾醬的做法，讓人想存下來。' },
+      { ...pic('hc-ig-guava-1', '芭樂輪播第一張'), title: '往右滑，一顆變兩份', body: '三張連著的輪播，芭樂跨過圖的邊界，滑過去就切開了。' },
     ],
-    metrics: [], disclaimer: DEMO + '看板照片是情境模擬，底圖來自 Pexels。', stack: [], details: [], links: [],
+    metrics: [], disclaimer: PEXELS, stack: [], details: [], links: [],
   },
   {
     id: 'space', title: '社區學習基地', org: '簡報', period: '提案簡報',
@@ -104,6 +97,26 @@ export const projects: Project[] = [
     metrics: [], stack: [],
     details: [{ heading: '做法', body: ['深咖啡和米白貫穿十二頁。結尾用一張平面圖帶出整個計畫。'] }],
     links: [{ label: '看完整簡報', href: 'https://darrenk1201.github.io/portfolio/space/' }],
+  },
+  {
+    id: 'menu', title: '對切冰果室', org: '菜單', period: '示範作品',
+    pitch: '一家賣半顆水果的冰果室。一個人吃不完一顆木瓜，所以整顆 70，半顆 40。',
+    cover: pic('hc-cover', '攤開的菜單封面，切開的木瓜壓在店名上'),
+    slides: [
+      { ...pic('hc-front', '菜單封面'), title: '封面切成兩段', body: '字和木瓜都從中間錯開，還沒打開就知道這家店在賣什麼。' },
+      { ...pic('hc-inner', '菜單內頁，兩半木瓜在中間'), title: '打開菜單，等於切開水果', body: '摺線落在兩半木瓜中間。每一樣都有整份和半份的價錢，芒果冬天沒有，直接用筆劃掉。' },
+    ],
+    metrics: [], disclaimer: PEXELS, stack: [], details: [], links: [],
+  },
+  {
+    id: 'poster', title: '不插電', org: '海報', period: '示範作品',
+    pitch: '一場沒有音箱的原聲音樂會，要讓路過的人三秒內看懂「不插電」是什麼意思。',
+    cover: pic('up-billboard', '街邊看板上的橘紅色海報，標題不插電'),
+    slides: [
+      { ...pic('up-poster', '直式主海報'), title: '沒有插上的插頭', body: '標題三個字自己畫。「插」裡面有一個插座，「電」的最後一筆拉成電線，插頭落在版面底部。' },
+      { ...pic('up-landscape', '橫式版本'), title: '橫著也成立', body: '只用橘紅、米白、黑三色，換成橫式看板還是一眼認得出來。' },
+    ],
+    metrics: [], disclaimer: DEMO + '看板照片是情境模擬，底圖來自 Pexels。', stack: [], details: [], links: [],
   },
   {
     id: 'goods', title: '商品圖', org: '四種商品，四種賣法', period: '示範作品',
@@ -163,19 +176,6 @@ export const projects: Project[] = [
       { ...pic('quazer-m', '手機版首頁'), title: '手機版重新裁過', body: '直式的街拍，按鈕落在拇指按得到的地方。' },
     ],
     metrics: [], stack: [], details: [], links: [],
-  },
-  {
-    id: 'ig', title: '冰果室貼文', org: 'IG 圖文', period: '示範作品',
-    pitch: '開店的第一批貼文，每一則介紹一樣水果，要讓人想走進來。圖和文案一起寫。',
-    cover: pic('hc-ig-launch', '開幕貼文：切成兩段的木瓜和店名'),
-    slides: [
-      { ...pic('hc-ig-watermelon', '西瓜貼文：冬天也有'), title: '冬天也有', body: '「十二月還是有人一進門就問，有沒有西瓜汁。有。」' },
-      { ...pic('hc-ig-pitaya', '火龍果貼文：舌頭會紅'), title: '舌頭會紅', body: '「等一下要拍證件照的人，建議改點香蕉牛奶。」' },
-      { ...pic('hc-ig-orange', '柳橙貼文：一杯四顆'), title: '一杯四顆', body: '「點了才壓，所以要等一下。趕時間就先傳訊息，我們先壓好。」' },
-      { ...pic('hc-ig-tomato', '番茄貼文：薑汁番茄'), title: '薑汁番茄', body: '這則直接公開沾醬的做法，讓人想存下來。' },
-      { ...pic('hc-ig-guava-1', '芭樂輪播第一張'), title: '往右滑，一顆變兩份', body: '三張連著的輪播，芭樂跨過圖的邊界，滑過去就切開了。' },
-    ],
-    metrics: [], disclaimer: PEXELS, stack: [], details: [], links: [],
   },
   {
     id: 'funrun', title: '樂跑 Fun Run', org: 'App 和品牌', period: '自有產品',

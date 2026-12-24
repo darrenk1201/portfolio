@@ -17,16 +17,16 @@ const letterScale = CustomEase.create('letterScale', 'M0,0 C0.445,0 0.39,0.583 0
 const R = '#e2432b', C = '#f6f1cf', S = '#6fa582', Y = '#d9e021', B = '#0b6aa8', O = '#f0922b', K = '#000'
 const P = '#e9666b'
 const FIELD = [
-  ['菜', '單', P, K, [C, Y, B, S, O]],
   ['簡', '報', B, Y, [O, C, R, S, K]],
+  ['IG', '圖文', K, C, [Y, R, S, B, O]],
+  ['提', '案', O, K, [C, R, B, Y, S]],
+  ['菜', '單', P, K, [C, Y, B, S, O]],
   ['海', '報', Y, K, [R, B, O, S, C]],
   ['商', '品圖', '#dccbaa', '#8f1228', ['#ff9fc0', '#0d2c4d', '#7c8f3a', '#fff', '#b5122b']],
   ['和', '弦', '#4a22b0', '#ff9fc0', ['#e07a1f', '#b5122b', '#f6f1cf', '#0f3d2a', '#d9b08c']],
+  ['短', '影片', C, R, [Y, B, S, O, K]],
   ['動', '態', '#ff8fc0', '#d3134f', ['#ffd21f', '#2f45e0', '#a8e04a', '#a0228c', C]],
   ['靜', '態', '#cfe6ee', '#14313f', ['#8fbccb', '#fff', '#5b93a6', '#b4d6e1', '#2a6076']],
-  ['提', '案', O, K, [C, R, B, Y, S]],
-  ['短', '影片', C, R, [Y, B, S, O, K]],
-  ['IG', '圖文', K, C, [Y, R, S, B, O]],
   ['網', '站', S, K, [R, C, Y, B, O]],
   ['樂', '跑', '#f7c23f', '#0b0f19', [C, R, B, S, O]],
 ]

@@ -20,10 +20,10 @@ const G=[
  [S,K,r(4,2,20,106,K)+r(76,2,20,106,K)+l('M26 11H34C62 11 38 99 66 99H74',C,17)+l('M26 11H34C62 11 38 99 66 99H74',S,1.6)+c(61,20,10,R)+c(39,90,10,R)],
  // 句點：紅方塊，小方格跟著滑鼠
  [K,C,r(4,2,92,92,R)+`<rect id="pip" x="43" y="41" width="14" height="14" fill="${C}" stroke="#000" stroke-width="1.5"/>`+r(4,97,28,11,C)+r(36,97,28,11,C)+r(68,97,28,11,C)]];
-const PICK=[0,1,2,3,4,5,9]; // 七個字塊各開 works.js 的第幾件
-const M=['#cfe7dd','#ffe04d','#f04c26','#8f1228','#a3132f','#ffd21f','#cfe7dd'],FIT=[0,1,0,0,0,0,0];
+const PICK=[0,1,2,3,4,5,6]; // 七個字塊各開 works.js 的第幾件
+const M=['#ffe04d','#cfe7dd','#ece4d4','#cfe7dd','#f04c26','#8f1228','#a3132f'],FIT=[1,0,1,0,0,0,0];
 const alt=w=>w.tile?`<img src="img/${w.tile}.webp" alt="">`:cover(w,true);
 $('.wall').innerHTML=G.map(([k,lb,g],n)=>{const w=WORKS[PICK[n]];return `<button class="t" data-i="${PICK[n]}" aria-label="${w.type}：${w.title}" style="--k:${k};--m:${M[n]};--l:${k===K?C:K}"><span class="g"><svg viewBox="0 0 100 110" aria-hidden="true">${g}</svg></span><span class="w${FIT[n]?' fit':''}">${alt(w)}</span><b>${w.type}</b></button>`}).join('')
- +`<div class="me"><p><strong>阿倫<br>Darren</strong>做菜單、海報、簡報、網站和短影片。</p><p><a href="#works">作品</a>　<a href="#about">關於我</a>　<a href="#contact">聯絡</a></p></div>`;
+ +`<div class="me"><p><strong>阿倫<br>Darren</strong>做簡報、IG 貼文、菜單、海報和短影片。</p><p><a href="#works">作品</a>　<a href="#about">關於我</a>　<a href="#contact">聯絡</a></p></div>`;
 document.querySelectorAll('.t svg').forEach((s,i)=>[...s.children].forEach((e,n)=>{e.style.setProperty('--n',n);if(e.tagName==='circle')e.classList.add('dot')}));
 }

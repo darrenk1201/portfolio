@@ -6,7 +6,7 @@ const IG: string = ''
 
 export const site: { name: string; caption: Text; place: Text; email: string; links: { label: string; href: string }[] } = {
   name: '阿倫',
-  caption: '菜單　海報　簡報　網站　短影片　IG 圖文',
+  caption: '簡報　IG 貼文　菜單　海報　短影片',
   place: 'DARREN',
   email: 'frun72221@gmail.com',
   links: IG ? [{ label: `IG @${IG}`, href: `https://www.instagram.com/${IG}/` }] : [],

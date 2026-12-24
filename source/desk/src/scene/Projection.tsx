@@ -293,7 +293,7 @@ function quad(w: number, h: number, [x0, y0]: P, [x1, y1]: P, [x2, y2]: P, [x3, 
 // phone sees the slide small, so there the lines under the name grow.
 const TYPE: Record<'wide' | 'tall', { name: number[]; caption: number[]; line?: string }> = {
   wide: { name: [500, 800], caption: [66, 950] },
-  tall: { name: [500, 790], caption: [96, 958], line: '菜單 海報 簡報 影片 網站' },
+  tall: { name: [500, 790], caption: [96, 958], line: '簡報 貼文 菜單 海報 影片' },
 }
 // the six letters of src/content/letters.ts, as pictures for the slide
 const letters = [0, 1, 2, 3, 4, 5].map((i) => {

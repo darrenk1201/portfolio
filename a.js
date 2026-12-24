@@ -8574,13 +8574,13 @@
       // 句點：紅方塊，小方格跟著滑鼠
       [K2, C2, r(4, 2, 92, 92, R2) + `<rect id="pip" x="43" y="41" width="14" height="14" fill="${C2}" stroke="#000" stroke-width="1.5"/>` + r(4, 97, 28, 11, C2) + r(36, 97, 28, 11, C2) + r(68, 97, 28, 11, C2)]
     ];
-    const PICK = [0, 1, 2, 3, 4, 5, 9];
-    const M = ["#cfe7dd", "#ffe04d", "#f04c26", "#8f1228", "#a3132f", "#ffd21f", "#cfe7dd"], FIT = [0, 1, 0, 0, 0, 0, 0];
+    const PICK = [0, 1, 2, 3, 4, 5, 6];
+    const M = ["#ffe04d", "#cfe7dd", "#ece4d4", "#cfe7dd", "#f04c26", "#8f1228", "#a3132f"], FIT = [1, 0, 1, 0, 0, 0, 0];
     const alt = (w) => w.tile ? `<img src="img/${w.tile}.webp" alt="">` : cover(w, true);
     $(".wall").innerHTML = G.map(([k2, lb, g], n) => {
       const w = WORKS[PICK[n]];
       return `<button class="t" data-i="${PICK[n]}" aria-label="${w.type}\uFF1A${w.title}" style="--k:${k2};--m:${M[n]};--l:${k2 === K2 ? C2 : K2}"><span class="g"><svg viewBox="0 0 100 110" aria-hidden="true">${g}</svg></span><span class="w${FIT[n] ? " fit" : ""}">${alt(w)}</span><b>${w.type}</b></button>`;
-    }).join("") + `<div class="me"><p><strong>\u963F\u502B<br>Darren</strong>\u505A\u83DC\u55AE\u3001\u6D77\u5831\u3001\u7C21\u5831\u3001\u7DB2\u7AD9\u548C\u77ED\u5F71\u7247\u3002</p><p><a href="#works">\u4F5C\u54C1</a>\u3000<a href="#about">\u95DC\u65BC\u6211</a>\u3000<a href="#contact">\u806F\u7D61</a></p></div>`;
+    }).join("") + `<div class="me"><p><strong>\u963F\u502B<br>Darren</strong>\u505A\u7C21\u5831\u3001IG \u8CBC\u6587\u3001\u83DC\u55AE\u3001\u6D77\u5831\u548C\u77ED\u5F71\u7247\u3002</p><p><a href="#works">\u4F5C\u54C1</a>\u3000<a href="#about">\u95DC\u65BC\u6211</a>\u3000<a href="#contact">\u806F\u7D61</a></p></div>`;
     document.querySelectorAll(".t svg").forEach((s, i) => [...s.children].forEach((e, n) => {
       e.style.setProperty("--n", n);
       if (e.tagName === "circle") e.classList.add("dot");
@@ -8600,16 +8600,16 @@
   var K = "#000";
   var P = "#e9666b";
   var FIELD = [
-    ["\u83DC", "\u55AE", P, K, [C, Y, B, S, O]],
     ["\u7C21", "\u5831", B, Y, [O, C, R, S, K]],
+    ["IG", "\u5716\u6587", K, C, [Y, R, S, B, O]],
+    ["\u63D0", "\u6848", O, K, [C, R, B, Y, S]],
+    ["\u83DC", "\u55AE", P, K, [C, Y, B, S, O]],
     ["\u6D77", "\u5831", Y, K, [R, B, O, S, C]],
     ["\u5546", "\u54C1\u5716", "#dccbaa", "#8f1228", ["#ff9fc0", "#0d2c4d", "#7c8f3a", "#fff", "#b5122b"]],
     ["\u548C", "\u5F26", "#4a22b0", "#ff9fc0", ["#e07a1f", "#b5122b", "#f6f1cf", "#0f3d2a", "#d9b08c"]],
+    ["\u77ED", "\u5F71\u7247", C, R, [Y, B, S, O, K]],
     ["\u52D5", "\u614B", "#ff8fc0", "#d3134f", ["#ffd21f", "#2f45e0", "#a8e04a", "#a0228c", C]],
     ["\u975C", "\u614B", "#cfe6ee", "#14313f", ["#8fbccb", "#fff", "#5b93a6", "#b4d6e1", "#2a6076"]],
-    ["\u63D0", "\u6848", O, K, [C, R, B, Y, S]],
-    ["\u77ED", "\u5F71\u7247", C, R, [Y, B, S, O, K]],
-    ["IG", "\u5716\u6587", K, C, [Y, R, S, B, O]],
     ["\u7DB2", "\u7AD9", S, K, [R, C, Y, B, O]],
     ["\u6A02", "\u8DD1", "#f7c23f", "#0b0f19", [C, R, B, S, O]]
   ];
